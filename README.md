@@ -100,11 +100,11 @@ SLACK_NOTIFY_NEW_LEAD_CHANNEL=
 
 ### Google sign-in
 
-1. In Google Cloud Console, create an OAuth client of type **Web application**.
-2. Add the authorized redirect URI `<BETTER_AUTH_URL>/api/auth/callback/google` (locally: `http://localhost:3000/api/auth/callback/google`).
-3. Put the client id and secret in `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+1. In Google Cloud Console, open **Google Auth Platform** for the project and configure it (app name, support email, audience **External**). While the app is in **Testing**, add each Google account that may sign in as a test user.
+2. Create an OAuth client of type **Web application**, with the authorized JavaScript origin `<BETTER_AUTH_URL>` and the redirect URI `<BETTER_AUTH_URL>/api/auth/callback/google` (locally: `http://localhost:3000` and `http://localhost:3000/api/auth/callback/google`).
+3. Put the client id and secret in `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, and restart the app.
 
-If an account with the same email already exists, signing in with Google links to it.
+Users must confirm their email before they can sign in with email and password. Signing in with Google links to an existing account with the same email; Better Auth only links accounts whose email is confirmed, which is why confirmation is required.
 
 ### Resend
 
@@ -208,8 +208,8 @@ The suite follows the test pyramid: most cases run in fast unit and component te
 |---|---|---|---|
 | `npm run test:unit` | Unit | Vitest (node) | Domain objects and use cases (with test doubles of their ports) |
 | `npm run test:component` | Component | Vitest (jsdom) + React Testing Library | Forms and UI states, with a fake auth client |
-| `npm run test:integration` | Integration | Vitest (node) | Adapters and the Better Auth flows against `postgres_test`, the file system and the Resend API |
-| `npm run test:e2e` | End to end | Playwright | Six user journeys in the browser (desktop, plus the mobile sidebar) |
+| `npm run test:integration` | Integration | Vitest (node) | Adapters and the Better Auth flows against `postgres_test`, the file system and the Resend API, including Google sign-in with a fake Google token endpoint |
+| `npm run test:e2e` | End to end | Playwright | Six user journeys in the browser (desktop, plus the mobile sidebar), Google sign-in included |
 | `npm test` | All | | Runs the four levels |
 
 Integration and e2e tests need the databases running (`npm run db:up`); they apply pending migrations to `postgres_test` first. To run one file: `npm run test:e2e -- tests/e2e/identity/sign-in.spec.ts`, or `npx vitest run <path>`.
@@ -234,7 +234,7 @@ Conventions:
 - Components that call Better Auth take an optional `authClient` prop; component tests pass a `FakeAuthClient` instead of mocking modules. Next's router is replaced by a recording double.
   Enforced by: ESLint · autofork/no-module-mocks (tests/component, except its setup)
 - E2E tests use Page Objects for screens and Playwright fixtures for state (`registeredUser`, `signedInPage`, `mailbox`). Users are created through the real sign-up endpoint. Add an e2e test only for a new journey; cover details at a lower level.
-- Google sign-in is not automated; check it by hand.
+- Google is faked, never called: integration tests replace its token endpoint with `vi.spyOn(fetch)`. In e2e, Playwright redirects `accounts.google.com` straight back to the callback, and MSW (`tests/e2e/shared/fakeGoogleServer.ts`, preloaded into the e2e server with `NODE_OPTIONS=--import`) answers the token exchange. The fake profile travels in the authorization code, so each test picks its Google user. The Google Cloud configuration itself (client, redirect URI, consent screen) can only be checked by hand against real Google, once per environment.
 
 ## Other scripts
 

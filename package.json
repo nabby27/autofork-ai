@@ -79,6 +79,7 @@
     "eslint-plugin-boundaries": "^7.4.5",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
+    "msw": "^3.0.8",
     "prisma": "^7.10.1",
     "react-email": "^6.11.18",
     "tailwindcss": "^4",

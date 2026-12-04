@@ -126,7 +126,7 @@
 - [x] 12.2 Add the "check your inbox" state with a "Resend email" button, shown after sign-up and after a sign-in refused with `EMAIL_NOT_VERIFIED`. Verification links carry the safe `redirectTo` through `/verify-email`. Verify: component tests for both forms and for resending.
 - [x] 12.3 Show a specific notice for Google's `account_not_linked` error. Verify: component test of `GoogleErrorNotice`.
 - [x] 12.4 Add the Google sign-in integration tests with a fake token endpoint: new account, linking to a verified account, refusing an unverified one, cancelled consent, forged `state`. Verify: `npm run test:integration` passes.
-- [ ] 12.5 Add the Google e2e journey (Playwright routes `accounts.google.com`; MSW preloaded into the e2e server answers the token endpoint), make registration go through the verification link, and have the `registeredUser` fixture verify its email. Verify: `npm run test:e2e` passes.
+- [x] 12.5 Add the Google e2e journey (Playwright routes `accounts.google.com`; MSW preloaded into the e2e server answers the token endpoint), make registration go through the verification link, and have the `registeredUser` fixture verify its email. Verify: `npm run test:e2e` passes.
 
 ## 11. Final integration check
 

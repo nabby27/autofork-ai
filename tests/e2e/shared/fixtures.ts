@@ -2,6 +2,8 @@ import { test as base, expect, type APIRequestContext, type Page } from '@playwr
 import { Mailbox } from '../../shared/Mailbox'
 import { RegistrationMother, type Registration } from '../../shared/RegistrationMother'
 
+export const VERIFY_SUBJECT = 'Confirm your email for AutoFork'
+
 type Fixtures = {
     mailbox: Mailbox
     registeredUser: Registration
@@ -25,6 +27,8 @@ export const test = base.extend<Fixtures>({
         const request = await playwright.request.newContext({ baseURL })
         // Same payload as the registration form, including where the verification link lands.
         await postToAuth(request, baseURL!, '/sign-up/email', { ...registration, callbackURL: '/verify-email' })
+        const verification = await new Mailbox().waitForLatest(registration.email, { subject: VERIFY_SUBJECT })
+        await request.get(Mailbox.linkIn(verification), { maxRedirects: 0 })
         await request.dispose()
         await use(registration)
     },

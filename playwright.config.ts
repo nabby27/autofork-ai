@@ -36,6 +36,10 @@ export default defineConfig({
         timeout: 180_000,
         reuseExistingServer: false,
         // `next dev` does not load .env.test.local by itself; variables already set win over Next's env files.
-        env: { ...(combinedEnv as Record<string, string>), NEXT_DIST_DIR: '.next-e2e' },
+        env: {
+            ...(combinedEnv as Record<string, string>),
+            NEXT_DIST_DIR: '.next-e2e',
+            NODE_OPTIONS: '--import ./tests/e2e/shared/fakeGoogleServer.ts',
+        },
     },
 })
