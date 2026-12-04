@@ -117,6 +117,24 @@ const noGenericFoldersConfig = {
   },
 };
 
+const unitTestsScopeConfig = {
+  files: ["tests/unit/**/*.ts"],
+  rules: {
+    "no-restricted-imports": ["error", {
+      patterns: [
+        {
+          regex: "^@/core/[^/]+(/(infrastructure|container)(/.*)?)?$",
+          message: "Unit tests cover domain objects and use cases only: test adapters and wiring in tests/integration. Convention: README · Tests",
+        },
+        {
+          regex: "^@/(app|config|shadcn)(/.*)?$",
+          message: "Unit tests cover domain objects and use cases only: test UI in tests/component. Convention: README · Tests",
+        },
+      ],
+    }],
+  },
+};
+
 // Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
 const playwrightFixturesConfig = {
   files: ["tests/e2e/**/*.ts"],
@@ -143,6 +161,7 @@ const eslintConfig = [
   oneComponentPerFileConfig,
   noHardcodedHostsConfig,
   noGenericFoldersConfig,
+  unitTestsScopeConfig,
 ];
 
 export default eslintConfig;
