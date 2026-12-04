@@ -4,13 +4,13 @@ import noModuleMocks from './noModuleMocks.mjs'
 import noTypeSemicolons from './noTypeSemicolons.mjs'
 
 const autofork = {
-  meta: { name: 'autofork' },
-  rules: {
-    'no-direct-user-insert': noDirectUserInsert,
-    'no-generic-folders': noGenericFolders,
-    'no-module-mocks': noModuleMocks,
-    'no-type-semicolons': noTypeSemicolons,
-  },
+    meta: { name: 'autofork' },
+    rules: {
+        'no-direct-user-insert': noDirectUserInsert,
+        'no-generic-folders': noGenericFolders,
+        'no-module-mocks': noModuleMocks,
+        'no-type-semicolons': noTypeSemicolons,
+    },
 }
 
 export default autofork

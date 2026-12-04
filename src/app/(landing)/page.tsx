@@ -10,23 +10,23 @@ import { Footer } from './_components/Footer'
 import { getMetadata } from '@/app/_seo/metadata'
 
 export const metadata = getMetadata({
-  alternates: {
-    canonical: '/',
-  }
+    alternates: {
+        canonical: '/',
+    }
 })
 
 export default function LandingPage() {
-  return (
-    <div className="min-h-screen bg-white">
-      <Header />
-      <HeroSection />
-      <ProblemsSection />
-      <HowItWorksSection />
-      <FeaturesSection />
-      <EarlyAccessSection />
-      <CTASection />
-      <ShareSection />
-      <Footer />
-    </div>
-  )
+    return (
+        <div className="min-h-screen bg-white">
+            <Header />
+            <HeroSection />
+            <ProblemsSection />
+            <HowItWorksSection />
+            <FeaturesSection />
+            <EarlyAccessSection />
+            <CTASection />
+            <ShareSection />
+            <Footer />
+        </div>
+    )
 }

@@ -191,6 +191,8 @@ Route protection has two levels: `src/middleware.ts` redirects to sign-in when t
   Enforced by: ESLint · semi, autofork/no-type-semicolons
 - Strings use single quotes (double quotes only to avoid escaping; JSX attributes keep double quotes).
   Enforced by: ESLint · quotes
+- Indentation is 4 spaces, in code and JSX.
+  Enforced by: ESLint · indent, react/jsx-indent, react/jsx-indent-props
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
   Enforced by: commitlint · @commitlint/config-conventional (`commit-msg` hook, installed by `npm install`)
 
