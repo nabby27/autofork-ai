@@ -135,6 +135,15 @@ const unitTestsScopeConfig = {
   },
 };
 
+const noModuleMocksConfig = {
+  files: ["tests/component/**/*.{ts,tsx}"],
+  // The setup replaces next/navigation, whose hooks only work inside the Next runtime (README · Tests).
+  ignores: ["tests/component/_setup/**"],
+  rules: {
+    "autofork/no-module-mocks": "error",
+  },
+};
+
 // Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
 const playwrightFixturesConfig = {
   files: ["tests/e2e/**/*.ts"],
@@ -162,6 +171,7 @@ const eslintConfig = [
   noHardcodedHostsConfig,
   noGenericFoldersConfig,
   unitTestsScopeConfig,
+  noModuleMocksConfig,
 ];
 
 export default eslintConfig;

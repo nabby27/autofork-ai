@@ -217,6 +217,7 @@ Conventions:
   Enforced by: ESLint · no-restricted-imports (tests/unit)
 - Test data comes from Object Mothers (`XMother.create({ ...overrides })`, plus named variants such as `withUnverifiedEmail()`), built on `@faker-js/faker`.
 - Components that call Better Auth take an optional `authClient` prop; component tests pass a `FakeAuthClient` instead of mocking modules. Next's router is replaced by a recording double.
+  Enforced by: ESLint · autofork/no-module-mocks (tests/component, except its setup)
 - E2E tests use Page Objects for screens and Playwright fixtures for state (`registeredUser`, `signedInPage`, `mailbox`). Users are created through the real sign-up endpoint. Add an e2e test only for a new journey; cover details at a lower level.
 - Google sign-in is not automated; check it by hand.
 
