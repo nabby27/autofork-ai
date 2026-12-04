@@ -21,6 +21,14 @@ export default defineConfig({
             {
                 extends: true,
                 test: {
+                    name: "lint",
+                    include: ["tests/lint/**/*.test.ts"],
+                    testTimeout: 30_000,
+                },
+            },
+            {
+                extends: true,
+                test: {
                     name: "unit",
                     include: ["tests/unit/**/*.test.ts"],
                 },

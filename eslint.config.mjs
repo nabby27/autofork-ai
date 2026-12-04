@@ -2,6 +2,7 @@ import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
 import boundaries from "eslint-plugin-boundaries";
+import autofork from "./eslint-rules/index.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -80,11 +81,29 @@ const isomorphicDomainConfig = {
   },
 };
 
+// Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
+const playwrightFixturesConfig = {
+  files: ["tests/e2e/**/*.ts"],
+  rules: {
+    "react-hooks/rules-of-hooks": "off",
+  },
+};
+
 const eslintConfig = [
-  { ignores: ["src/core/shared/infrastructure/prisma/generated/**"] },
+  {
+    ignores: [
+      ".next/**",
+      ".next-*/**",
+      "playwright-report/**",
+      "test-results/**",
+      "src/core/shared/infrastructure/prisma/generated/**",
+    ],
+  },
+  { plugins: { autofork } },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   architectureConfig,
   isomorphicDomainConfig,
+  playwrightFixturesConfig,
 ];
 
 export default eslintConfig;
