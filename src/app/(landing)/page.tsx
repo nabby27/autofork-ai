@@ -8,6 +8,7 @@ import { ShareSection } from './_sections/ShareSection/ShareSection'
 import { Header } from './_components/Header'
 import { Footer } from './_components/Footer'
 import { getMetadata } from '@/app/_seo/metadata'
+import { getCurrentUser } from '@/core/identity'
 
 export const metadata = getMetadata({
     alternates: {
@@ -15,10 +16,12 @@ export const metadata = getMetadata({
     }
 })
 
-export default function LandingPage() {
+export default async function LandingPage() {
+    const isSignedIn = (await getCurrentUser())?.isEmailVerified() ?? false
+
     return (
         <div className="min-h-screen bg-white">
-            <Header />
+            <Header isSignedIn={isSignedIn} />
             <HeroSection />
             <ProblemsSection />
             <HowItWorksSection />

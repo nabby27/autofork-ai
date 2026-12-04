@@ -130,7 +130,7 @@
 
 ## 13. Landing header entry points
 
-- [ ] 13.1 Replace the GitHub icon in the landing header with "Sign in" and "Register" links, or "Go to dashboard" when the visitor is signed in with a verified email. Verify: component tests of the header for both states, and the sign-in e2e journey checks "Go to dashboard" on the landing after signing in.
+- [x] 13.1 Replace the GitHub icon in the landing header with "Sign in" and "Register" links, or "Go to dashboard" when the visitor is signed in with a verified email. Verify: component tests of the header for both states, and the sign-in e2e journey checks "Go to dashboard" on the landing after signing in.
 
 ## 11. Final integration check
 
