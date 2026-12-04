@@ -182,6 +182,8 @@ Route protection has two levels: `src/middleware.ts` redirects to sign-in when t
   Enforced by: ESLint · react/no-multi-comp
 - Hosts and ports are never hardcoded (`localhost`, `127.0.0.1`, `0.0.0.0`): URLs come from environment config.
   Enforced by: ESLint · no-restricted-syntax
+- No generic folders (`lib`, `utils`, `helpers`, `hooks`) in `src`: folders are named after what their code does. `src/shadcn` is excluded (its folders come from `components.json`).
+  Enforced by: ESLint · autofork/no-generic-folders
 
 ## Tests
 

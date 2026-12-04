@@ -108,6 +108,15 @@ const noHardcodedHostsConfig = {
   },
 };
 
+const noGenericFoldersConfig = {
+  files: ["src/**/*.{ts,tsx}"],
+  // shadcn's folders are fixed by the aliases in components.json.
+  ignores: ["src/shadcn/**"],
+  rules: {
+    "autofork/no-generic-folders": "error",
+  },
+};
+
 // Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
 const playwrightFixturesConfig = {
   files: ["tests/e2e/**/*.ts"],
@@ -133,6 +142,7 @@ const eslintConfig = [
   playwrightFixturesConfig,
   oneComponentPerFileConfig,
   noHardcodedHostsConfig,
+  noGenericFoldersConfig,
 ];
 
 export default eslintConfig;
