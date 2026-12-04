@@ -1,4 +1,4 @@
-import { CTAInputEmail } from "./CTAInputEmail"
+import { CTAInputEmail } from './CTAInputEmail'
 
 export function CTASection() {
     return (

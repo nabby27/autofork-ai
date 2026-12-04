@@ -2,8 +2,8 @@ import {
     MessageSquare,
     Clock,
     Users,
-} from "lucide-react"
-import { ProblemCard } from "./ProblemCard"
+} from 'lucide-react'
+import { ProblemCard } from './ProblemCard'
 
 const problems: {
     title: string
@@ -12,22 +12,22 @@ const problems: {
     color: 'red' | 'orange' | 'yellow'
 }[] = [
     {
-        title: "Time-Consuming",
-        description: "Manually turning one podcast into five content pieces eats up your day—and your energy.",
+        title: 'Time-Consuming',
+        description: 'Manually turning one podcast into five content pieces eats up your day—and your energy.',
         icon: <Clock className="w-6 h-6 text-red-600" />,
-        color: "red"
+        color: 'red'
     },
     {
-        title: "Expensive Outsourcing",
-        description: "Writers, editors, social media managers… repurposing costs stack up quickly.",
+        title: 'Expensive Outsourcing',
+        description: 'Writers, editors, social media managers… repurposing costs stack up quickly.',
         icon: <Users className="w-6 h-6 text-orange-600" />,
-        color: "orange"
+        color: 'orange'
     },
     {
-        title: "Lost Reach",
-        description: "Your best ideas stay trapped in a single format, never reaching their full potential across channels.",
+        title: 'Lost Reach',
+        description: 'Your best ideas stay trapped in a single format, never reaching their full potential across channels.',
         icon: <MessageSquare className="w-6 h-6 text-yellow-600" />,
-        color: "yellow"
+        color: 'yellow'
     }
 ]
 

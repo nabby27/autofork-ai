@@ -1,6 +1,6 @@
-import { SocialButton } from "./SocialButton"
-import { ClipboardShareButton } from "./ClipboardShareButton"
-import { Facebook, LinkedIn, Telegram, Twitter, WhatsApp } from "@ridemountainpig/svgl-react"
+import { SocialButton } from './SocialButton'
+import { ClipboardShareButton } from './ClipboardShareButton'
+import { Facebook, LinkedIn, Telegram, Twitter, WhatsApp } from '@ridemountainpig/svgl-react'
 
 export function ShareSection() {
     return (

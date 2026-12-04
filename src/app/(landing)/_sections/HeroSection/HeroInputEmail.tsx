@@ -1,20 +1,20 @@
-"use client"
+'use client'
 
-import type React from "react"
+import type React from 'react'
 
-import { useState } from "react"
-import { Button } from "@/shadcn/components/ui/button"
-import { Input } from "@/shadcn/components/ui/input"
-import { CheckCircle, Loader2 } from "lucide-react"
-import { useUTMParams } from "@/hooks/useUTMParams"
+import { useState } from 'react'
+import { Button } from '@/shadcn/components/ui/button'
+import { Input } from '@/shadcn/components/ui/input'
+import { CheckCircle, Loader2 } from 'lucide-react'
+import { useUTMParams } from '@/app/_marketing/useUTMParams'
 
 const contextUTMs = {
-    utm_content: "hero_section",
-    utm_term: "join-waitlist",
+    utm_content: 'hero_section',
+    utm_term: 'join-waitlist',
 }
 
 export function HeroInputEmail() {
-    const [email, setEmail] = useState("")
+    const [email, setEmail] = useState('')
     const [isSubmitted, setIsSubmitted] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
 
@@ -25,13 +25,13 @@ export function HeroInputEmail() {
         if (email && !isLoading) {
             setIsLoading(true)
             try {
-                await fetch("/api/lead", {
-                    method: "POST",
+                await fetch('/api/lead', {
+                    method: 'POST',
                     body: JSON.stringify({ email, utms }),
                 })
                 setIsSubmitted(true)
             } catch (error) {
-                console.error("Error submitting email:", error)
+                console.error('Error submitting email:', error)
             } finally {
                 setIsLoading(false)
             }
@@ -56,7 +56,7 @@ export function HeroInputEmail() {
                         className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
                         disabled={isLoading || isSubmitted}
                     >
-                        {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : isSubmitted ? <CheckCircle className="w-4 h-4" /> : "Join Waitlist"}
+                        {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : isSubmitted ? <CheckCircle className="w-4 h-4" /> : 'Join Waitlist'}
                     </Button>
                 </form>
             </div>

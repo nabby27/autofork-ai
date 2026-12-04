@@ -1,7 +1,7 @@
-import { Mail } from "lucide-react"
-import Image from "next/image"
-import { GitHubDark } from "@ridemountainpig/svgl-react"
-import { SERVER_CONFIG } from "@/config/serverConfig"
+import { Mail } from 'lucide-react'
+import Image from 'next/image'
+import { GitHubDark } from '@ridemountainpig/svgl-react'
+import { SERVER_CONFIG } from '@/config/serverConfig'
 
 export function Footer() {
     return (

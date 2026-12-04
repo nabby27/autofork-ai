@@ -1,8 +1,8 @@
-import { Badge } from "@/shadcn/components/ui/badge"
-import { Clock, Languages, Zap } from "lucide-react"
-import { HeroAnimatedBeam } from "./HeroAnimatedBeam"
-import { ShineBorder } from "@/shadcn/components/magicui/shine-border"
-import { HeroInputEmail } from "./HeroInputEmail"
+import { Badge } from '@/shadcn/components/ui/badge'
+import { Clock, Languages, Zap } from 'lucide-react'
+import { HeroAnimatedBeam } from './HeroAnimatedBeam'
+import { ShineBorder } from '@/shadcn/components/magicui/shine-border'
+import { HeroInputEmail } from './HeroInputEmail'
 
 export function HeroSection() {
     return (
@@ -15,7 +15,7 @@ export function HeroSection() {
                 <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
                     Turn Your
                     <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                        {" "}
+                        {' '}
                         Voice into Viral Content
                     </span>
                     <br/>
@@ -27,7 +27,7 @@ export function HeroSection() {
                 </p>
 
                 <div className="relative overflow-hidden bg-white/60 border border-gray-200 rounded-lg p-5 mb-6 max-w-2xl mx-auto shadow-sm">
-                    <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} />
+                    <ShineBorder shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']} />
 
                     <p className="text-gray-700 font-medium text-base mb-1">✨ Early Access Available</p>
                     <p className="text-gray-600 text-sm mb-8">

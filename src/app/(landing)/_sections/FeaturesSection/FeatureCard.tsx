@@ -1,4 +1,4 @@
-import { Card, CardContent } from "@/shadcn/components/ui/card"
+import { Card, CardContent } from '@/shadcn/components/ui/card'
 
 export function FeatureCard({
     title,
@@ -12,7 +12,7 @@ export function FeatureCard({
     color: 'purple' | 'blue' | 'green' | 'orange' | 'pink' | 'yellow'
 }) {
     return (
-        <Card className={`border-gray-100 hover:shadow-lg transition-shadow`}>
+        <Card className={'border-gray-100 hover:shadow-lg transition-shadow'}>
             <CardContent>
                 <div className={`w-12 h-12 bg-${color}-100 rounded-lg flex items-center justify-center mb-4`}>
                     {icon}

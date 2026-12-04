@@ -1,4 +1,4 @@
-import { Card, CardContent } from "@/shadcn/components/ui/card"
+import { Card, CardContent } from '@/shadcn/components/ui/card'
 
 export function ProblemCard({
     title,
