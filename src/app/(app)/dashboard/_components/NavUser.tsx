@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { ChevronsUpDown, LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient";
-import { CLIENT_CONFIG } from "@/config/clientConfig";
-import { User, type UserPrimitives } from "@/core/identity/domain/User";
+import { ChevronsUpDown, LogOut } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient"
+import { CLIENT_CONFIG } from "@/config/clientConfig"
+import { User, type UserPrimitives } from "@/core/identity/domain/User"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -12,25 +12,25 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@/shadcn/components/ui/dropdown-menu";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/shadcn/components/ui/sidebar";
-import { UserIdentity } from "./UserIdentity";
+} from "@/shadcn/components/ui/dropdown-menu"
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/shadcn/components/ui/sidebar"
+import { UserIdentity } from "./UserIdentity"
 
 type NavUserProps = {
     // Primitives because server components cannot pass class instances to client components.
-    user: UserPrimitives;
-    authClient?: AuthClient;
-};
+    user: UserPrimitives
+    authClient?: AuthClient
+}
 
 export function NavUser({ user: userPrimitives, authClient = defaultAuthClient }: NavUserProps) {
-    const router = useRouter();
-    const { isMobile } = useSidebar();
-    const user = User.fromPrimitives(userPrimitives);
+    const router = useRouter()
+    const { isMobile } = useSidebar()
+    const user = User.fromPrimitives(userPrimitives)
 
     async function signOut() {
-        await authClient.signOut();
-        router.replace(CLIENT_CONFIG.AUTH_PATHS.SIGN_IN_PATH);
-        router.refresh();
+        await authClient.signOut()
+        router.replace(CLIENT_CONFIG.AUTH_PATHS.SIGN_IN_PATH)
+        router.refresh()
     }
 
     return (
@@ -67,5 +67,5 @@ export function NavUser({ user: userPrimitives, authClient = defaultAuthClient }
                 </DropdownMenu>
             </SidebarMenuItem>
         </SidebarMenu>
-    );
+    )
 }

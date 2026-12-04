@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { AlertCircle, X } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/shadcn/components/ui/alert";
+import { AlertCircle, X } from "lucide-react"
+import { Alert, AlertDescription, AlertTitle } from "@/shadcn/components/ui/alert"
 
 type AuthErrorAlertProps = {
-    title: string;
-    children: React.ReactNode;
-    onDismiss: () => void;
-};
+    title: string
+    children: React.ReactNode
+    onDismiss: () => void
+}
 
 export function AuthErrorAlert({ title, children, onDismiss }: AuthErrorAlertProps) {
     return (
@@ -24,5 +24,5 @@ export function AuthErrorAlert({ title, children, onDismiss }: AuthErrorAlertPro
                 <X className="size-4" />
             </button>
         </Alert>
-    );
+    )
 }

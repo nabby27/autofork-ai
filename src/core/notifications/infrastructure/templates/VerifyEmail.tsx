@@ -1,11 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { Text } from "@react-email/components";
-import { EmailLayout, paragraphStyle } from "./_components/EmailLayout";
+import { Text } from "@react-email/components"
+import { EmailLayout, paragraphStyle } from "./_components/EmailLayout"
 
-export type VerifyEmailProps = { name: string; url: string };
+export type VerifyEmailProps = { name: string; url: string }
 
-export const verifyEmailSubject = "Confirm your email for AutoFork";
+export const verifyEmailSubject = "Confirm your email for AutoFork"
 
 export default function VerifyEmail({ name, url }: VerifyEmailProps) {
     return (
@@ -18,7 +18,7 @@ export default function VerifyEmail({ name, url }: VerifyEmailProps) {
             <Text style={paragraphStyle}>Hi {name},</Text>
             <Text style={paragraphStyle}>Thanks for signing up for AutoFork. Confirm that this is your email address to finish setting up your account.</Text>
         </EmailLayout>
-    );
+    )
 }
 
-VerifyEmail.PreviewProps = { name: "Alex", url: "https://example.com/api/auth/verify-email?token=preview" } satisfies VerifyEmailProps;
+VerifyEmail.PreviewProps = { name: "Alex", url: "https://example.com/api/auth/verify-email?token=preview" } satisfies VerifyEmailProps

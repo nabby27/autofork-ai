@@ -1,12 +1,12 @@
-import { Clock, Languages, Zap } from "lucide-react";
-import { HeroAnimatedBeam } from "@/app/(landing)/_sections/HeroSection/HeroAnimatedBeam";
-import { ShineBorder } from "@/shadcn/components/magicui/shine-border";
+import { Clock, Languages, Zap } from "lucide-react"
+import { HeroAnimatedBeam } from "@/app/(landing)/_sections/HeroSection/HeroAnimatedBeam"
+import { ShineBorder } from "@/shadcn/components/magicui/shine-border"
 
 const highlights = [
     { icon: Clock, label: "Save +10 hours per episode" },
     { icon: Languages, label: "Multi-language support" },
     { icon: Zap, label: "Works with any audio/video" },
-];
+]
 
 export function AuthBrandPanel() {
     return (
@@ -38,5 +38,5 @@ export function AuthBrandPanel() {
                 </ul>
             </div>
         </aside>
-    );
+    )
 }

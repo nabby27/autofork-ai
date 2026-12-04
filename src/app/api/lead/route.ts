@@ -1,17 +1,17 @@
-import { SERVER_CONFIG } from "@/config/serverConfig";
-import { UTMs } from "@/app/_marketing/useUTMParams";
-import { google } from "googleapis";
-import { NextRequest, NextResponse } from "next/server";
+import { SERVER_CONFIG } from "@/config/serverConfig"
+import { UTMs } from "@/app/_marketing/useUTMParams"
+import { google } from "googleapis"
+import { NextRequest, NextResponse } from "next/server"
 
 export async function POST(request: NextRequest) {
-    const { email, utms } = await request.json();
+    const { email, utms } = await request.json()
 
     await Promise.all([
         saveData(email, utms),
         notifyNewLead()
-    ]);
+    ])
 
-    return new NextResponse(null, { status: 204 });
+    return new NextResponse(null, { status: 204 })
 }
 
 async function saveData(email: string, utms: UTMs) {
@@ -23,7 +23,7 @@ async function saveData(email: string, utms: UTMs) {
             private_key: SERVER_CONFIG.GSHEET.PRIVATE_KEY,
         }
     })
-    const sheets = google.sheets({ version: "v4", auth });
+    const sheets = google.sheets({ version: "v4", auth })
 
     sheets.spreadsheets.values.append({
         spreadsheetId: SERVER_CONFIG.GSHEET.SPREADSHEET_ID,
@@ -49,5 +49,5 @@ async function notifyNewLead() {
             channel: SERVER_CONFIG.SLACK.NEW_LEAD_CHANNEL,
             text: "New lead arrived 🎉"
         })
-    });
+    })
 }

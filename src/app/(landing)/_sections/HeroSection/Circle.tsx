@@ -1,5 +1,5 @@
-import { forwardRef } from "react";
-import { cn } from "@/shadcn/lib/utils";
+import { forwardRef } from "react"
+import { cn } from "@/shadcn/lib/utils"
 
 export const Circle = forwardRef<
     HTMLDivElement,
@@ -15,7 +15,7 @@ export const Circle = forwardRef<
         >
             {children}
         </div>
-    );
-});
+    )
+})
 
-Circle.displayName = "Circle";
+Circle.displayName = "Circle"

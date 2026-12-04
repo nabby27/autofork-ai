@@ -1,4 +1,4 @@
-const WRITE_METHODS = new Set(["create", "createMany", "createManyAndReturn", "upsert"]);
+const WRITE_METHODS = new Set(["create", "createMany", "createManyAndReturn", "upsert"])
 
 const noDirectUserInsert = {
   meta: {
@@ -12,7 +12,7 @@ const noDirectUserInsert = {
   create(context) {
     return {
       CallExpression(node) {
-        const { callee } = node;
+        const { callee } = node
         if (
           callee.type === "MemberExpression" &&
           callee.property.type === "Identifier" &&
@@ -21,11 +21,11 @@ const noDirectUserInsert = {
           callee.object.property.type === "Identifier" &&
           callee.object.property.name === "user"
         ) {
-          context.report({ node, messageId: "directUserInsert" });
+          context.report({ node, messageId: "directUserInsert" })
         }
       },
-    };
+    }
   },
-};
+}
 
-export default noDirectUserInsert;
+export default noDirectUserInsert

@@ -1,12 +1,12 @@
-import Link from "next/link";
-import { withRedirectTo } from "@/app/_auth/authLinks";
+import Link from "next/link"
+import { withRedirectTo } from "@/app/_auth/authLinks"
 
 type AuthSwitchLinkProps = {
-    question: string;
-    label: string;
-    href: string;
-    redirectTo?: string | null;
-};
+    question: string
+    label: string
+    href: string
+    redirectTo?: string | null
+}
 
 export function AuthSwitchLink({ question, label, href, redirectTo }: AuthSwitchLinkProps) {
     return (
@@ -16,5 +16,5 @@ export function AuthSwitchLink({ question, label, href, redirectTo }: AuthSwitch
                 {label}
             </Link>
         </p>
-    );
+    )
 }

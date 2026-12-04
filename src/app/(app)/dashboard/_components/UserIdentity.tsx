@@ -1,5 +1,5 @@
-import type { User } from "@/core/identity/domain/User";
-import { Avatar, AvatarFallback, AvatarImage } from "@/shadcn/components/ui/avatar";
+import type { User } from "@/core/identity/domain/User"
+import { Avatar, AvatarFallback, AvatarImage } from "@/shadcn/components/ui/avatar"
 
 export function UserIdentity({ user }: { user: User }) {
     return (
@@ -15,5 +15,5 @@ export function UserIdentity({ user }: { user: User }) {
                 <span className="truncate text-xs text-gray-500">{user.email.value}</span>
             </div>
         </>
-    );
+    )
 }

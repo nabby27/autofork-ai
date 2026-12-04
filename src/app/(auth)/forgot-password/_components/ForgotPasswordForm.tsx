@@ -1,40 +1,40 @@
-"use client";
+"use client"
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { MailCheck } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient";
-import { CLIENT_CONFIG } from "@/config/clientConfig";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/shadcn/components/ui/form";
-import { Input } from "@/shadcn/components/ui/input";
-import { AuthErrorAlert } from "../../_components/AuthErrorAlert";
-import { emailField } from "../../_components/authFields";
-import { BusyButton } from "../../_components/BusyButton";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { MailCheck } from "lucide-react"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient"
+import { CLIENT_CONFIG } from "@/config/clientConfig"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/shadcn/components/ui/form"
+import { Input } from "@/shadcn/components/ui/input"
+import { AuthErrorAlert } from "../../_components/AuthErrorAlert"
+import { emailField } from "../../_components/authFields"
+import { BusyButton } from "../../_components/BusyButton"
 
-const forgotPasswordSchema = z.object({ email: emailField });
-type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
+const forgotPasswordSchema = z.object({ email: emailField })
+type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>
 
 export function ForgotPasswordForm({ authClient = defaultAuthClient }: { authClient?: AuthClient }) {
-    const [sentTo, setSentTo] = useState<string | null>(null);
-    const [failed, setFailed] = useState(false);
+    const [sentTo, setSentTo] = useState<string | null>(null)
+    const [failed, setFailed] = useState(false)
     const form = useForm<ForgotPasswordValues>({
         resolver: zodResolver(forgotPasswordSchema),
         mode: "onTouched",
         defaultValues: { email: "" },
-    });
-    const { isSubmitting, isValid } = form.formState;
+    })
+    const { isSubmitting, isValid } = form.formState
 
     async function onSubmit({ email }: ForgotPasswordValues) {
-        setFailed(false);
-        const { error } = await authClient.requestPasswordReset({ email, redirectTo: CLIENT_CONFIG.AUTH_PATHS.RESET_PASSWORD_PATH });
+        setFailed(false)
+        const { error } = await authClient.requestPasswordReset({ email, redirectTo: CLIENT_CONFIG.AUTH_PATHS.RESET_PASSWORD_PATH })
         if (error) {
-            setFailed(true);
-            return;
+            setFailed(true)
+            return
         }
         // Same message whether or not the account exists, so registered emails are not revealed.
-        setSentTo(email);
+        setSentTo(email)
     }
 
     if (sentTo) {
@@ -47,7 +47,7 @@ export function ForgotPasswordForm({ authClient = defaultAuthClient }: { authCli
                 If an AutoFork account uses <span className="font-medium">{sentTo}</span>, we sent it a link to reset the password. The
                 link works for one hour. Check your spam folder if you do not see it.
             </div>
-        );
+        )
     }
 
     return (
@@ -78,5 +78,5 @@ export function ForgotPasswordForm({ authClient = defaultAuthClient }: { authCli
                 </form>
             </Form>
         </>
-    );
+    )
 }

@@ -1,8 +1,8 @@
-import { EmailMother } from "./EmailMother";
-import { NameMother } from "./NameMother";
-import { PasswordMother } from "./PasswordMother";
+import { EmailMother } from "./EmailMother"
+import { NameMother } from "./NameMother"
+import { PasswordMother } from "./PasswordMother"
 
-export type Registration = { name: string; email: string; password: string };
+export type Registration = { name: string; email: string; password: string }
 
 export class RegistrationMother {
     static create(overrides: Partial<Registration> = {}): Registration {
@@ -11,6 +11,6 @@ export class RegistrationMother {
             email: EmailMother.random(),
             password: PasswordMother.valid(),
             ...overrides,
-        };
+        }
     }
 }

@@ -1,10 +1,10 @@
-import { LinkIcon } from "lucide-react";
-import Link from "next/link";
+import { LinkIcon } from "lucide-react"
+import Link from "next/link"
 
 type LinkNoLongerWorksProps = {
-    description: string;
-    action: { label: string; href: string };
-};
+    description: string
+    action: { label: string; href: string }
+}
 
 export function LinkNoLongerWorks({ description, action }: LinkNoLongerWorksProps) {
     return (
@@ -18,5 +18,5 @@ export function LinkNoLongerWorks({ description, action }: LinkNoLongerWorksProp
                 {action.label}
             </Link>
         </div>
-    );
+    )
 }

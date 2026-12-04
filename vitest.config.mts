@@ -1,7 +1,7 @@
-import path from "node:path";
-import { defineConfig } from "vitest/config";
+import path from "node:path"
+import { defineConfig } from "vitest/config"
 
-const root = import.meta.dirname;
+const root = import.meta.dirname
 
 export default defineConfig({
     // tsconfig keeps `jsx: preserve` for Next; tests compile JSX (email templates) with the automatic runtime.
@@ -55,4 +55,4 @@ export default defineConfig({
             },
         ],
     },
-});
+})

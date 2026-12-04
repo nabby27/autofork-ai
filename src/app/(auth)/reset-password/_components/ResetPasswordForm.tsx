@@ -1,40 +1,40 @@
-"use client";
+"use client"
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient";
-import { CLIENT_CONFIG } from "@/config/clientConfig";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/shadcn/components/ui/form";
-import { AuthErrorAlert } from "../../_components/AuthErrorAlert";
-import { PasswordPolicy } from "@/core/identity/domain/PasswordPolicy";
-import { confirmPasswordField, passwordField, passwordsMatch } from "../../_components/authFields";
-import { BusyButton } from "../../_components/BusyButton";
-import { LinkNoLongerWorks } from "../../_components/LinkNoLongerWorks";
-import { PasswordInput } from "../../_components/PasswordInput";
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient"
+import { CLIENT_CONFIG } from "@/config/clientConfig"
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/shadcn/components/ui/form"
+import { AuthErrorAlert } from "../../_components/AuthErrorAlert"
+import { PasswordPolicy } from "@/core/identity/domain/PasswordPolicy"
+import { confirmPasswordField, passwordField, passwordsMatch } from "../../_components/authFields"
+import { BusyButton } from "../../_components/BusyButton"
+import { LinkNoLongerWorks } from "../../_components/LinkNoLongerWorks"
+import { PasswordInput } from "../../_components/PasswordInput"
 
-const resetPasswordSchema = z.object({ password: passwordField, confirmPassword: confirmPasswordField }).refine(...passwordsMatch);
-type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
+const resetPasswordSchema = z.object({ password: passwordField, confirmPassword: confirmPasswordField }).refine(...passwordsMatch)
+type ResetPasswordValues = z.infer<typeof resetPasswordSchema>
 
 export function ResetPasswordForm({ token, authClient = defaultAuthClient }: { token: string; authClient?: AuthClient }) {
-    const router = useRouter();
-    const [state, setState] = useState<"form" | "invalid-token" | "failed">("form");
+    const router = useRouter()
+    const [state, setState] = useState<"form" | "invalid-token" | "failed">("form")
     const form = useForm<ResetPasswordValues>({
         resolver: zodResolver(resetPasswordSchema),
         mode: "onTouched",
         defaultValues: { password: "", confirmPassword: "" },
-    });
-    const { isSubmitting, isValid } = form.formState;
+    })
+    const { isSubmitting, isValid } = form.formState
 
     async function onSubmit({ password }: ResetPasswordValues) {
-        const { error } = await authClient.resetPassword({ newPassword: password, token });
+        const { error } = await authClient.resetPassword({ newPassword: password, token })
         if (error) {
-            setState(error.code === "INVALID_TOKEN" ? "invalid-token" : "failed");
-            return;
+            setState(error.code === "INVALID_TOKEN" ? "invalid-token" : "failed")
+            return
         }
-        router.replace(`${CLIENT_CONFIG.AUTH_PATHS.SIGN_IN_PATH}?passwordReset=1`);
+        router.replace(`${CLIENT_CONFIG.AUTH_PATHS.SIGN_IN_PATH}?passwordReset=1`)
     }
 
     if (state === "invalid-token") {
@@ -43,7 +43,7 @@ export function ResetPasswordForm({ token, authClient = defaultAuthClient }: { t
                 description="Password reset links work once and for one hour. Request a new one to choose a new password."
                 action={{ label: "Request a new link", href: "/forgot-password" }}
             />
-        );
+        )
     }
 
     return (
@@ -88,5 +88,5 @@ export function ResetPasswordForm({ token, authClient = defaultAuthClient }: { t
                 </form>
             </Form>
         </>
-    );
+    )
 }

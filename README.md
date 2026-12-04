@@ -187,6 +187,8 @@ Route protection has two levels: `src/middleware.ts` redirects to sign-in when t
 - No generic folders (`lib`, `utils`, `helpers`, `hooks`) in `src`: folders are named after what their code does. `src/shadcn` is excluded (its folders come from `components.json`).
   Enforced by: ESLint · autofork/no-generic-folders
 
+- No semicolons at the end of statements or type members (`src/shadcn` keeps the style of its generator).
+  Enforced by: ESLint · semi, autofork/no-type-semicolons
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
   Enforced by: commitlint · @commitlint/config-conventional (`commit-msg` hook, installed by `npm install`)
 

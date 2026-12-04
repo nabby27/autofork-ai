@@ -1,4 +1,4 @@
-const MOCK_METHODS = new Set(["mock", "doMock"]);
+const MOCK_METHODS = new Set(["mock", "doMock"])
 
 const noModuleMocks = {
   meta: {
@@ -12,7 +12,7 @@ const noModuleMocks = {
   create(context) {
     return {
       CallExpression(node) {
-        const { callee } = node;
+        const { callee } = node
         if (
           callee.type === "MemberExpression" &&
           callee.object.type === "Identifier" &&
@@ -20,11 +20,11 @@ const noModuleMocks = {
           callee.property.type === "Identifier" &&
           MOCK_METHODS.has(callee.property.name)
         ) {
-          context.report({ node, messageId: "moduleMock" });
+          context.report({ node, messageId: "moduleMock" })
         }
       },
-    };
+    }
   },
-};
+}
 
-export default noModuleMocks;
+export default noModuleMocks

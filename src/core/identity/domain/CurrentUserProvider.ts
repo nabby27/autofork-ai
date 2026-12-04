@@ -1,5 +1,5 @@
-import type { User } from "./User";
+import type { User } from "./User"
 
 export interface CurrentUserProvider {
-    current(): Promise<User | null>;
+    current(): Promise<User | null>
 }

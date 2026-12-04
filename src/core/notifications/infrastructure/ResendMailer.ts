@@ -1,18 +1,18 @@
-import { Resend } from "resend";
-import type { EmailMessage } from "../domain/EmailMessage";
-import type { Mailer } from "../domain/Mailer";
+import { Resend } from "resend"
+import type { EmailMessage } from "../domain/EmailMessage"
+import type { Mailer } from "../domain/Mailer"
 
-type ErrorLogger = Pick<Console, "error">;
+type ErrorLogger = Pick<Console, "error">
 
 export class ResendMailer implements Mailer {
-    private readonly resend: Resend;
+    private readonly resend: Resend
 
     constructor(
         apiKey: string,
         private readonly from: string,
         private readonly logger: ErrorLogger = console,
     ) {
-        this.resend = new Resend(apiKey);
+        this.resend = new Resend(apiKey)
     }
 
     async send(message: EmailMessage): Promise<void> {
@@ -23,12 +23,12 @@ export class ResendMailer implements Mailer {
                 subject: message.subject,
                 html: message.html,
                 text: message.text,
-            });
+            })
             if (error) {
-                this.logger.error("[ResendMailer] Email was not accepted", { to: message.to.value, error });
+                this.logger.error("[ResendMailer] Email was not accepted", { to: message.to.value, error })
             }
         } catch (error) {
-            this.logger.error("[ResendMailer] Email could not be sent", { to: message.to.value, error });
+            this.logger.error("[ResendMailer] Email could not be sent", { to: message.to.value, error })
         }
     }
 }

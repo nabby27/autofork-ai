@@ -1,11 +1,11 @@
-import { Loader2 } from "lucide-react";
-import { Button } from "@/shadcn/components/ui/button";
-import { cn } from "@/shadcn/lib/utils";
+import { Loader2 } from "lucide-react"
+import { Button } from "@/shadcn/components/ui/button"
+import { cn } from "@/shadcn/lib/utils"
 
 type BusyButtonProps = React.ComponentProps<typeof Button> & {
-    busy?: boolean;
-    busyLabel?: string;
-};
+    busy?: boolean
+    busyLabel?: string
+}
 
 export function BusyButton({ busy = false, busyLabel, disabled, children, className, ...props }: BusyButtonProps) {
     return (
@@ -27,5 +27,5 @@ export function BusyButton({ busy = false, busyLabel, disabled, children, classN
                 children
             )}
         </Button>
-    );
+    )
 }

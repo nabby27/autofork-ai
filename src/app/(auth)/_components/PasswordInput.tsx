@@ -1,12 +1,12 @@
-"use client";
+"use client"
 
-import { Eye, EyeOff } from "lucide-react";
-import { useState } from "react";
-import { Input } from "@/shadcn/components/ui/input";
-import { cn } from "@/shadcn/lib/utils";
+import { Eye, EyeOff } from "lucide-react"
+import { useState } from "react"
+import { Input } from "@/shadcn/components/ui/input"
+import { cn } from "@/shadcn/lib/utils"
 
 export function PasswordInput({ className, ...props }: Omit<React.ComponentProps<"input">, "type">) {
-    const [visible, setVisible] = useState(false);
+    const [visible, setVisible] = useState(false)
 
     return (
         <div className="relative">
@@ -23,5 +23,5 @@ export function PasswordInput({ className, ...props }: Omit<React.ComponentProps
                 {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>
         </div>
-    );
+    )
 }

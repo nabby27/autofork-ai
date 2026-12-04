@@ -1,6 +1,7 @@
-import noDirectUserInsert from "./noDirectUserInsert.mjs";
-import noGenericFolders from "./noGenericFolders.mjs";
-import noModuleMocks from "./noModuleMocks.mjs";
+import noDirectUserInsert from "./noDirectUserInsert.mjs"
+import noGenericFolders from "./noGenericFolders.mjs"
+import noModuleMocks from "./noModuleMocks.mjs"
+import noTypeSemicolons from "./noTypeSemicolons.mjs"
 
 const autofork = {
   meta: { name: "autofork" },
@@ -8,7 +9,8 @@ const autofork = {
     "no-direct-user-insert": noDirectUserInsert,
     "no-generic-folders": noGenericFolders,
     "no-module-mocks": noModuleMocks,
+    "no-type-semicolons": noTypeSemicolons,
   },
-};
+}
 
-export default autofork;
+export default autofork

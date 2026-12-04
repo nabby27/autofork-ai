@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
-import { violationsOf } from "./lintSource";
+import { describe, expect, it } from "vitest"
+import { violationsOf } from "./lintSource"
 
-const RULE = "boundaries/dependencies";
+const RULE = "boundaries/dependencies"
 
 describe("onion layer boundaries", () => {
     it.each([
@@ -14,10 +14,10 @@ describe("onion layer boundaries", () => {
         ["app → infrastructure", "src/app/_auth/probe.ts", "@/core/identity/infrastructure/BetterAuthCurrentUserProvider"],
         ["app → container", "src/app/_auth/probe.ts", "@/core/identity/container"],
     ])("rejects %s", async (_, filePath, importPath) => {
-        const violations = await violationsOf(RULE, filePath, `import * as probe from "${importPath}";\nexport { probe };\n`);
+        const violations = await violationsOf(RULE, filePath, `import * as probe from "${importPath}";\nexport { probe };\n`)
 
-        expect(violations).toHaveLength(1);
-    });
+        expect(violations).toHaveLength(1)
+    })
 
     it.each([
         ["application → domain", "src/core/identity/application/Probe.ts", "@/core/identity/domain/User"],
@@ -25,8 +25,8 @@ describe("onion layer boundaries", () => {
         ["app → index", "src/app/_auth/probe.ts", "@/core/identity"],
         ["app → domain", "src/app/_auth/probe.ts", "@/core/identity/domain/RedirectPath"],
     ])("allows %s", async (_, filePath, importPath) => {
-        const violations = await violationsOf(RULE, filePath, `import * as probe from "${importPath}";\nexport { probe };\n`);
+        const violations = await violationsOf(RULE, filePath, `import * as probe from "${importPath}";\nexport { probe };\n`)
 
-        expect(violations).toEqual([]);
-    });
-});
+        expect(violations).toEqual([])
+    })
+})

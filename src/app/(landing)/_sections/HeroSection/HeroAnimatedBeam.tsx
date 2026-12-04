@@ -1,27 +1,27 @@
 'use client'
 
 import { AnimatedBeam } from "@/shadcn/components/magicui/animated-beam"
-import { cn } from "@/shadcn/lib/utils";
-import { PlayCircle } from "lucide-react";
-import { useRef } from "react";
-import Image from "next/image";
-import { Gmail, LinkedIn, Twitter, WordPress } from "@ridemountainpig/svgl-react";
-import { Circle } from "./Circle";
+import { cn } from "@/shadcn/lib/utils"
+import { PlayCircle } from "lucide-react"
+import { useRef } from "react"
+import Image from "next/image"
+import { Gmail, LinkedIn, Twitter, WordPress } from "@ridemountainpig/svgl-react"
+import { Circle } from "./Circle"
 
 
 
 export function HeroAnimatedBeam({
     className,
 }: {
-    className?: string;
+    className?: string
 }) {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const linkedinIconRef = useRef<HTMLDivElement>(null);
-    const xIconRef = useRef<HTMLDivElement>(null);
-    const gmailIconRef = useRef<HTMLDivElement>(null);
-    const wordpressIconRef = useRef<HTMLDivElement>(null);
-    const autoforkIconRef = useRef<HTMLDivElement>(null);
-    const playIconRef = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null)
+    const linkedinIconRef = useRef<HTMLDivElement>(null)
+    const xIconRef = useRef<HTMLDivElement>(null)
+    const gmailIconRef = useRef<HTMLDivElement>(null)
+    const wordpressIconRef = useRef<HTMLDivElement>(null)
+    const autoforkIconRef = useRef<HTMLDivElement>(null)
+    const playIconRef = useRef<HTMLDivElement>(null)
 
     return (
         <div

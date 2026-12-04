@@ -1,8 +1,8 @@
-import { ArrowLeft } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { SERVER_CONFIG } from "@/config/serverConfig";
-import { AuthBrandPanel } from "./_components/AuthBrandPanel";
+import { ArrowLeft } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { SERVER_CONFIG } from "@/config/serverConfig"
+import { AuthBrandPanel } from "./_components/AuthBrandPanel"
 
 export default function AuthLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (
@@ -24,5 +24,5 @@ export default function AuthLayout({ children }: Readonly<{ children: React.Reac
             </div>
             <AuthBrandPanel />
         </div>
-    );
+    )
 }

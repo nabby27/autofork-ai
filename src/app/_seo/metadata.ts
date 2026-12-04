@@ -1,5 +1,5 @@
-import { SERVER_CONFIG } from "@/config/serverConfig";
-import { Metadata } from "next";
+import { SERVER_CONFIG } from "@/config/serverConfig"
+import { Metadata } from "next"
 
 export function getMetadata(metas?: Partial<Metadata>): Metadata {
     return {

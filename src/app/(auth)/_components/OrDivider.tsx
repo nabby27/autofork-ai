@@ -1,4 +1,4 @@
-import { Separator } from "@/shadcn/components/ui/separator";
+import { Separator } from "@/shadcn/components/ui/separator"
 
 export function OrDivider() {
     return (
@@ -7,5 +7,5 @@ export function OrDivider() {
             <span className="text-xs tracking-wide text-gray-400 uppercase">or</span>
             <Separator className="flex-1" />
         </div>
-    );
+    )
 }

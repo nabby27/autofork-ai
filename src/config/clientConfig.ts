@@ -1,4 +1,4 @@
-import { GLOBAL_CONFIG } from "./globalConfig";
+import { GLOBAL_CONFIG } from "./globalConfig"
 
 export const CLIENT_CONFIG = {
     APP: {

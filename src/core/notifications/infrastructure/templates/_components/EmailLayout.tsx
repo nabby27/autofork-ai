@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource react */
-import { Body, Button, Container, Head, Heading, Hr, Html, Link, Preview, Section, Text } from "@react-email/components";
-import type { ReactNode } from "react";
+import { Body, Button, Container, Head, Heading, Hr, Html, Link, Preview, Section, Text } from "@react-email/components"
+import type { ReactNode } from "react"
 
 const colors = {
     background: "#f9fafb",
@@ -10,15 +10,15 @@ const colors = {
     text: "#111827",
     muted: "#6b7280",
     brand: "#7c3aed",
-};
+}
 
 type EmailLayoutProps = {
-    preview: string;
-    title: string;
-    children: ReactNode;
-    action: { label: string; url: string };
-    footnote: string;
-};
+    preview: string
+    title: string
+    children: ReactNode
+    action: { label: string; url: string }
+    footnote: string
+}
 
 export function EmailLayout({ preview, title, children, action, footnote }: EmailLayoutProps) {
     return (
@@ -49,7 +49,7 @@ export function EmailLayout({ preview, title, children, action, footnote }: Emai
                 </Container>
             </Body>
         </Html>
-    );
+    )
 }
 
-export const paragraphStyle = { fontSize: "15px", lineHeight: "24px", color: colors.text, margin: "0 0 12px" };
+export const paragraphStyle = { fontSize: "15px", lineHeight: "24px", color: colors.text, margin: "0 0 12px" }

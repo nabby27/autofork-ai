@@ -1,6 +1,6 @@
-import type { EmailMessage } from "./EmailMessage";
-import type { TransactionalEmail } from "./TransactionalEmail";
+import type { EmailMessage } from "./EmailMessage"
+import type { TransactionalEmail } from "./TransactionalEmail"
 
 export interface EmailRenderer {
-    render(email: TransactionalEmail): Promise<EmailMessage>;
+    render(email: TransactionalEmail): Promise<EmailMessage>
 }

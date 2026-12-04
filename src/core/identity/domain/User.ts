@@ -1,12 +1,12 @@
-import { Email } from "@/core/shared/domain/Email";
+import { Email } from "@/core/shared/domain/Email"
 
 export type UserPrimitives = {
-    id: string;
-    name: string;
-    email: string;
-    emailVerified: boolean;
-    image: string | null;
-};
+    id: string
+    name: string
+    email: string
+    emailVerified: boolean
+    image: string | null
+}
 
 export class User {
     private constructor(
@@ -18,28 +18,28 @@ export class User {
     ) {}
 
     static fromPrimitives({ id, name, email, emailVerified, image }: UserPrimitives): User {
-        return new User(id, name.trim(), Email.create(email), emailVerified, image);
+        return new User(id, name.trim(), Email.create(email), emailVerified, image)
     }
 
     toPrimitives(): UserPrimitives {
-        return { id: this.id, name: this.name, email: this.email.value, emailVerified: this.emailVerified, image: this.image };
+        return { id: this.id, name: this.name, email: this.email.value, emailVerified: this.emailVerified, image: this.image }
     }
 
     displayName(): string {
-        return this.name || this.email.value;
+        return this.name || this.email.value
     }
 
     initials(): string {
-        const words = this.name.split(/\s+/).filter(Boolean);
+        const words = this.name.split(/\s+/).filter(Boolean)
         if (words.length === 0) {
-            return this.email.value[0]!.toUpperCase();
+            return this.email.value[0]!.toUpperCase()
         }
-        const first = words[0]![0]!;
-        const last = words.length > 1 ? words[words.length - 1]![0]! : "";
-        return `${first}${last}`.toUpperCase();
+        const first = words[0]![0]!
+        const last = words.length > 1 ? words[words.length - 1]![0]! : ""
+        return `${first}${last}`.toUpperCase()
     }
 
     isEmailVerified(): boolean {
-        return this.emailVerified;
+        return this.emailVerified
     }
 }
