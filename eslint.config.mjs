@@ -183,6 +183,13 @@ const fourSpacesIndentConfig = {
     },
 }
 
+const noServerImportsInClientConfig = {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+        'autofork/no-server-imports-in-client': 'error',
+    },
+}
+
 // Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
 const playwrightFixturesConfig = {
     files: ['tests/e2e/**/*.ts'],
@@ -215,6 +222,7 @@ const eslintConfig = [
     noSemicolonsConfig,
     singleQuotesConfig,
     fourSpacesIndentConfig,
+    noServerImportsInClientConfig,
 ]
 
 export default eslintConfig

@@ -176,6 +176,10 @@ Rules, enforced by ESLint (`npm run lint`):
 
 The frontend lives in `src/app`. Components sit next to the route that uses them (`_components/`). Code shared between route groups goes in private folders named after what it does: `_auth/` (auth client, auth links), `_seo/`, `_marketing/`.
 
+A `"use client"` file never imports server code: no `@/config/serverConfig`, `server-only`, `next/headers`, nor values from a context's `index.ts` or server layers (types are fine, and so is `domain/`).
+
+Enforced by: ESLint · autofork/no-server-imports-in-client
+
 Route protection has two levels: `src/middleware.ts` redirects to sign-in when there is no session cookie (optimistic, not a security check), and the dashboard layout validates the session against the database.
 
 ## Code conventions
