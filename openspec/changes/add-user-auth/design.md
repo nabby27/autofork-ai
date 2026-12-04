@@ -53,11 +53,12 @@
   - It is mounted at `src/app/api/auth/[...all]/route.ts` with `toNextJsHandler`.
   - The `nextCookies()` plugin goes last in the plugin list, so `auth.api` calls from server code can set cookies.
 - **`emailAndPassword`:**
-  - `enabled`, `autoSignIn: true`, `requireEmailVerification: false`
+  - `enabled`, `requireEmailVerification: true`: sign-up creates no session, and signing in with an unverified email is refused with `EMAIL_NOT_VERIFIED`
   - `minPasswordLength` taken from the domain's `PasswordPolicy` (decision 4)
   - `resetPasswordTokenExpiresIn: 3600`, `revokeSessionsOnPasswordReset: true`
   - `sendResetPassword` sends the reset email (see decision 6)
-- **`emailVerification`:** `sendOnSignUp: true`, `autoSignInAfterVerification: true`, `expiresIn: 86400`, and `sendVerificationEmail`.
+- **`emailVerification`:** `sendOnSignUp: true`, `sendOnSignIn: true` (a refused sign-in sends a new link), `autoSignInAfterVerification: true` (the link signs the user in), `expiresIn: 86400`, and `sendVerificationEmail`.
+- **Why verification is required.** Better Auth only links a Google identity to an existing account whose email is verified (`requireLocalEmailVerified`, on by default). It stops someone from registering another person's email with their own password and keeping access once that person signs in with Google. With verification required, every account that can sign in is verified, so Google sign-in always links when the emails match. Accounts are matched by email only, and Google's email must be verified too (Google is a trusted provider).
 - **Google.** `socialProviders.google` with `clientId` and `clientSecret`. `account.accountLinking: { enabled: true, trustedProviders: ["google"] }` links accounts that share an email. Google emails are already verified, so linking is safe.
 - **Defaults kept.** `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are read from the environment and not repeated in config. Rate limiting uses Better Auth's defaults.
 - **No plugins** for organization, admin or jwt.
@@ -118,7 +119,9 @@ src/core/
   - Behavior matches ESPlotter: a field shows its error once it has been edited or left, and the submit button stays disabled while the form is invalid or busy.
   - Forms call `authClient` (`signUp.email`, `signIn.email`, `signIn.social`, `requestPasswordReset`, `resetPassword`), which is Better Auth's documented client pattern. Each form takes an optional `authClient` prop that defaults to the real client, so component tests can pass a fake without module mocking.
 - **Redirect for signed-in users is per page.** It lives in `/sign-in` and `/register`, not in the `(auth)` layout, so `/verify-email`, `/forgot-password` and `/reset-password` also work for signed-in users.
-- **`/verify-email`** is the `callbackURL` of verification links: no error → `/dashboard`; `?error=` → "This link no longer works".
+- **`/verify-email`** is the `callbackURL` of verification links. It carries the safe `redirectTo` of the sign-up: no error → that destination (or `/dashboard`); `?error=` → "This link no longer works".
+- **"Check your inbox" state.** After sign-up, and after a sign-in refused with `EMAIL_NOT_VERIFIED`, the form is replaced by a message with a "Resend email" button (`sendVerificationEmail`).
+- **`account_not_linked`.** When Google returns to the auth page with this error, the notice explains that an account with that email is waiting for email confirmation.
 - **Reset success message.** After a password reset, the app redirects to `/sign-in?passwordReset=1`, which shows a persistent status message. A toast could expire before a cold `/sign-in` compiled.
 
 ### 6. Email delivery
@@ -133,7 +136,7 @@ src/core/
 
 ### 7. Route protection in two levels
 - **Level 1: optimistic redirect.** `src/middleware.ts` uses `getSessionCookie()` on `/dashboard/:path*` and only checks that the cookie exists. It redirects to `/sign-in?redirectTo=...`. This is not a security check; it only avoids rendering work. Prisma cannot run in middleware anyway.
-- **Level 2: real check.** `(app)/dashboard/layout.tsx` calls `requireCurrentUser()` (the `GetCurrentUser` use case), which validates the session against the database and redirects when there is none. The call is wrapped in React `cache()` so the layout and the page share one lookup.
+- **Level 2: real check.** `(app)/dashboard/layout.tsx` calls `requireCurrentUser()` (the `GetCurrentUser` use case), which validates the session against the database and redirects when there is none, or when the user's email is not verified (`User.isEmailVerified()`; defense in depth for sessions created before verification was required). The call is wrapped in React `cache()` so the layout and the page share one lookup.
 
 ### 8. UI shells
 - **Auth pages: split screen.**
@@ -211,19 +214,21 @@ tests/
     - The reset email is sent for a known address and nothing is sent for an unknown one.
     - A reset changes the password and revokes every session; an invalid reset token is rejected.
     - A valid verification token verifies the email; an invalid one does not.
+    - Sign-up creates no session; signing in with an unverified email is refused and sends a new link.
+  - **Google sign-in** against `postgres_test`, with a fake Google that only answers the token endpoint (`https://oauth2.googleapis.com/token`, intercepted with `vi.spyOn(fetch)`) with an `id_token` for the test's user. In the redirect flow Better Auth reads that token without checking its signature (it comes straight from Google over TLS), so everything else runs for real: `state` and its cookie, account creation, linking and the session. Scenarios: new account, linking to a verified account, refusing to link to an unverified one, cancelled consent, forged `state`.
   - **`FileSystemMailer`** against the file system.
   - **`ResendMailer`** against the real Resend API, using its test address `delivered@resend.dev`; an invalid key must be logged without throwing. These tests require `RESEND_API_KEY` in `.env.test.local` and fail with a clear message if it is missing. They are never skipped.
 - **End-to-end tests** only prove the wiring of whole journeys, one test each:
-  1. Registration → dashboard, with the verification email sent.
+  1. Registration → "check your inbox" → verification link → dashboard.
   2. Sign-in honoring `redirectTo`; a signed-in user opening `/sign-in` lands on the dashboard.
   3. Password recovery: email → link → new password → sign in.
-  4. A valid verification link verifies the email.
+  4. Google sign-in: button → Google → callback → dashboard. The browser side of Google is intercepted with Playwright (`accounts.google.com` redirects straight back to the callback with the real `state`). The server side is intercepted with MSW, preloaded into the e2e dev server through `NODE_OPTIONS=--import`, so no test code ships in the app. The fake profile travels in the authorization `code`, so each test chooses its own Google user.
   5. Protected area: an anonymous visitor is redirected with `redirectTo`, and after sign out the dashboard is protected again.
   6. The mobile sidebar (`@mobile`, mobile project only).
 
-  Page Objects wrap the screens; fixtures prepare state (`registeredUser` through the real sign-up endpoint, `signedInPage`, `mailbox`).
+  Page Objects wrap the screens; fixtures prepare state (`registeredUser` through the real sign-up endpoint and its verification link, `signedInPage`, `mailbox`).
 - **Object Mother.** Test data comes only from mothers. Each has named methods (`create`, `random`, `withUnverifiedEmail`…) that accept overrides, and random values come from `@faker-js/faker`.
-- **Not automated:** Google sign-in (real OAuth cannot be automated without making the tests fragile) and visual polish. Both are checked by hand in the final integration task.
+- **Not automated:** the Google Cloud configuration itself (client ID and secret, redirect URI, consent screen), which only real Google can check, and visual polish. Both are checked by hand once per environment. Signing in to real Google from tests is avoided: Google blocks automated sign-ins, asks for 2FA, and its terms forbid it.
 - **Alternatives considered:**
   - Keeping tests next to the source files (rejected in favor of a `tests/` tree that mirrors the code).
   - Vitest browser mode for component tests: a real browser, more faithful but slower. jsdom + React Testing Library was chosen for speed and because it is the standard.
@@ -245,6 +250,17 @@ tests/
   - **Prisma:** in `prisma.config.ts`. `db:*` scripts act on the development database and `test:db:migrate` (with `NODE_ENV=test`) on the test one, using the same CLI.
 - **The test database is never reset by the tests.** Integration and e2e tests run `prisma migrate deploy` (non-destructive) and create their own users with unique emails, so leftover data does not interfere. `postgres_test` lives in tmpfs: restarting the container gives a clean database. This also respects Prisma 7's guard, which refuses destructive commands (`migrate reset`) started by AI agents without explicit consent.
 - **Documentation.** `.env.example` is removed. The README lists every variable per file, with its purpose and an example value. The test values are written out in full so they can be pasted directly.
+
+### 12. Conventions enforced by tooling
+- `npm run lint` runs ESLint over the whole repository (not only `src`), with project rules in a local plugin (`eslint-rules/`).
+- Rule tests in `tests/lint/` prove each rule fails on a violation and passes on correct code (`npm run test:lint`, first step of `npm test`).
+- Enforced conventions are listed in the README next to their rule (`Enforced by:` lines). They cover:
+  - Architecture: layers, isomorphic domain, no server imports in client components.
+  - Code: one component per file, no hardcoded hosts, no generic `lib`/`utils`/`helpers`/`hooks` folders.
+  - Tests: unit test scope, no module mocks in component tests.
+  - Data: users are only created through Better Auth.
+  - Style: no semicolons, single quotes, 4-space indentation.
+- Commit messages follow Conventional Commits, checked by commitlint in a husky `commit-msg` hook.
 
 ## Risks / Trade-offs
 

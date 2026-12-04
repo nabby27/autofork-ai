@@ -7,11 +7,11 @@ Lets people create an AutoFork account, sign in with email/password or Google, r
 ## ADDED Requirements
 
 ### Requirement: Email and password sign-up
-The system SHALL let a visitor create an account with name, email, password and password confirmation. The password MUST be at least 8 characters long and match its confirmation. On success, the user SHALL be signed in immediately and sent to the post-login destination.
+The system SHALL let a visitor create an account with name, email, password and password confirmation. The password MUST be at least 8 characters long and match its confirmation. A new account MUST NOT get a session until its email is verified: the form SHALL be replaced by a message asking the user to confirm their email.
 
 #### Scenario: Successful sign-up
 - **WHEN** a visitor submits the registration form with a name, an unused email, and a valid matching password
-- **THEN** an account is created, the user is signed in, and is redirected to `/dashboard` (or to the safe `redirectTo` destination if one was provided)
+- **THEN** an account is created without a session, a verification email is sent, and the form is replaced by a message asking the user to check their inbox
 
 #### Scenario: Email already in use
 - **WHEN** a visitor submits the registration form with an email that already belongs to an account
@@ -21,42 +21,53 @@ The system SHALL let a visitor create an account with name, email, password and 
 - **WHEN** a field has been edited or left and its value is invalid (malformed email, password shorter than 8 characters, or confirmation not matching)
 - **THEN** an inline error is shown under that field and the submit button stays disabled
 
-### Requirement: Email verification without blocking access
-After sign-up with email and password, the system SHALL send a verification email containing a link that expires after 24 hours. An unverified user MUST still be able to use the authenticated area. Following a valid link SHALL mark the email as verified and sign the user in.
-
-#### Scenario: Verification email sent on sign-up
-- **WHEN** a user signs up with email and password
-- **THEN** a verification email is sent to that address and the user can reach `/dashboard` without verifying first
+### Requirement: Email verification required
+A user SHALL verify their email before using the authenticated area. The verification link MUST expire after 24 hours. Following a valid link SHALL mark the email as verified, sign the user in, and send them to the post-login destination.
 
 #### Scenario: Valid verification link
 - **WHEN** the user opens the verification link within 24 hours
-- **THEN** the email is marked as verified, the user is signed in, and is redirected to `/dashboard`
+- **THEN** the email is marked as verified, the user is signed in, and is redirected to `/dashboard` (or to the safe `redirectTo` destination requested when signing up)
 
 #### Scenario: Expired or invalid verification link
 - **WHEN** the user opens a verification link that is expired or invalid
 - **THEN** the email stays unverified and the user sees a message saying the link no longer works
 
+### Requirement: Resend the verification email
+While waiting for verification, the user SHALL be able to request a new verification email from the "check your inbox" message.
+
+#### Scenario: Resend requested
+- **WHEN** the user asks to resend the verification email
+- **THEN** a new verification email is sent to their address and the message confirms it was sent
+
 ### Requirement: Email and password sign-in
-The system SHALL let a user with an email/password account sign in with those credentials and send them to the post-login destination.
+The system SHALL let a user with an email/password account sign in with those credentials and send them to the post-login destination. A user whose email is not verified MUST NOT be signed in: a new verification email SHALL be sent and the "check your inbox" message shown instead.
 
 #### Scenario: Successful sign-in
-- **WHEN** a user submits correct email and password
+- **WHEN** a user with a verified email submits correct email and password
 - **THEN** a session is created and the user is redirected to `/dashboard` (or to the safe `redirectTo` destination if one was provided)
+
+#### Scenario: Unverified email
+- **WHEN** a user whose email is not verified submits correct email and password
+- **THEN** no session is created, a new verification email is sent, and the user is asked to check their inbox
 
 #### Scenario: Wrong credentials
 - **WHEN** a user submits an email and password that do not match an account
 - **THEN** no session is created and a dismissable error is shown, together with a link to create an account
 
 ### Requirement: Google sign-in
-The system SHALL let a visitor sign up or sign in with their Google account from both the sign-in and the registration pages. If an account with the same email already exists, the Google identity MUST be linked to it instead of creating a duplicate account.
+The system SHALL let a visitor sign up or sign in with their Google account from both the sign-in and the registration pages. Accounts are matched by email: when an account with the same verified email already exists, the Google identity MUST be linked to it instead of creating a duplicate. It MUST NOT be linked to an account whose email is not verified.
 
 #### Scenario: First sign-in with Google
 - **WHEN** a visitor without an account completes Google sign-in
-- **THEN** an account is created from their Google name, email, and avatar, the email is considered verified, and the user is redirected to the post-login destination
+- **THEN** an account is created from their Google name, email, and avatar, the email is considered verified, and the user is signed in and redirected to the post-login destination
 
-#### Scenario: Google email matches an existing account
-- **WHEN** a user who registered with email and password completes Google sign-in with the same email
+#### Scenario: Google email matches an existing verified account
+- **WHEN** a user whose email/password account has a verified email completes Google sign-in with the same email
 - **THEN** the Google identity is linked to the existing account and the user is signed in to it
+
+#### Scenario: Google email matches an unverified account
+- **WHEN** a visitor completes Google sign-in with the email of an account whose email is not verified
+- **THEN** nothing is linked, no session is created, and the auth page explains that an account with that email is waiting for email confirmation
 
 #### Scenario: Google sign-in cancelled or failed
 - **WHEN** the visitor cancels the Google consent screen or the provider returns an error
@@ -103,7 +114,7 @@ The system SHALL NOT show the sign-in or registration pages to a user who alread
 - **THEN** the user is redirected to `/dashboard`
 
 ### Requirement: Protected authenticated area
-The system SHALL restrict `/dashboard` and every route under it to users with a valid session. The session MUST be validated on the server before any protected content is rendered.
+The system SHALL restrict `/dashboard` and every route under it to users with a valid session and a verified email. The session MUST be validated on the server before any protected content is rendered.
 
 #### Scenario: Anonymous visitor opens the dashboard
 - **WHEN** a visitor without a session navigates to `/dashboard`
@@ -111,6 +122,10 @@ The system SHALL restrict `/dashboard` and every route under it to users with a 
 
 #### Scenario: Stale or forged session cookie
 - **WHEN** a request to `/dashboard` carries a session cookie that is expired, revoked, or invalid
+- **THEN** no protected content is rendered and the visitor is redirected to `/sign-in`
+
+#### Scenario: Session of a user with an unverified email
+- **WHEN** a request to `/dashboard` carries a valid session of a user whose email is not verified
 - **THEN** no protected content is rendered and the visitor is redirected to `/sign-in`
 
 #### Scenario: Authenticated user opens the dashboard

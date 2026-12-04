@@ -34,7 +34,7 @@
 ## 4. Notifications context (email)
 
 - [x] 4.1 Define the `Mailer` port and the `EmailMessage` type in `core/notifications/domain`. Add `EmailMessageMother` in `tests/unit/notifications/domain` and `InMemoryMailer` (a double of the port) in `tests/unit/notifications/infrastructure`. Verify: everything type-checks, and `domain` has no outward imports (lint).
-- [ ] 4.2 Implement `ResendMailer` (Resend SDK, `EMAIL_FROM`, logs errors without throwing) and add the Resend settings to `serverConfig.ts`. Verify: `tests/integration/notifications/infrastructure/ResendMailer.test.ts`:
+- [x] 4.2 Implement `ResendMailer` (Resend SDK, `EMAIL_FROM`, logs errors without throwing) and add the Resend settings to `serverConfig.ts`. Verify: `tests/integration/notifications/infrastructure/ResendMailer.test.ts`:
   - Sending to `delivered@resend.dev` is accepted and returns an id.
   - Sending to `bounced@resend.dev`, or with an invalid key, is logged without throwing.
   - A missing `RESEND_API_KEY` fails with a clear message.
@@ -119,6 +119,14 @@
 - [x] 10.5 Move detailed backend scenarios to integration tests against `postgres_test`: email already in use, wrong credentials, reset email only for known addresses, reset changes the password and revokes every session, invalid reset token, valid and invalid verification tokens. Verify: `npm run test:integration` passes, except the Resend test while `RESEND_API_KEY` is missing (task 4.2).
 - [x] 10.6 Trim the e2e suite to the six journeys of design decision 10, running Playwright on the host against a dev server on port 3100. Verify: `npm run test:e2e` passes with six tests.
 - [x] 10.7 Update the README for host Node, the npm scripts, the rich domain, the layer rules and the test pyramid (levels, folders, conventions). Verify: a clean clone gets to a working sign-in by following only the README.
+
+## 12. Required email verification and Google sign-in tests
+
+- [ ] 12.1 Require email verification (design decision 3): `requireEmailVerification: true` and `sendOnSignIn: true`. `requireCurrentUser()` also rejects users whose email is not verified. Verify: integration tests show sign-up creates no session, and a sign-in with an unverified email is refused and sends a new link.
+- [ ] 12.2 Add the "check your inbox" state with a "Resend email" button, shown after sign-up and after a sign-in refused with `EMAIL_NOT_VERIFIED`. Verification links carry the safe `redirectTo` through `/verify-email`. Verify: component tests for both forms and for resending.
+- [ ] 12.3 Show a specific notice for Google's `account_not_linked` error. Verify: component test of `GoogleErrorNotice`.
+- [ ] 12.4 Add the Google sign-in integration tests with a fake token endpoint: new account, linking to a verified account, refusing an unverified one, cancelled consent, forged `state`. Verify: `npm run test:integration` passes.
+- [ ] 12.5 Add the Google e2e journey (Playwright routes `accounts.google.com`; MSW preloaded into the e2e server answers the token endpoint), make registration go through the verification link, and have the `registeredUser` fixture verify its email. Verify: `npm run test:e2e` passes.
 
 ## 11. Final integration check
 
