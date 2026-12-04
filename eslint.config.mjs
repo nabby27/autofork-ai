@@ -91,6 +91,23 @@ const oneComponentPerFileConfig = {
   },
 };
 
+const HARDCODED_HOST = "/local[h]ost|127\\.0\\.0\\.1|0\\.0\\.0\\.0/";
+const HARDCODED_HOST_MESSAGE =
+  "Do not hardcode hosts: read the URL from environment config (BETTER_AUTH_URL, NEXT_PUBLIC_APP_URL…). Convention: README · Code conventions";
+
+const noHardcodedHostsConfig = {
+  files: ["**/*.{ts,tsx,mts,mjs,js}"],
+  // Rule tests hold violations on purpose.
+  ignores: ["tests/lint/**"],
+  rules: {
+    "no-restricted-syntax": [
+      "error",
+      { selector: `Literal[value=${HARDCODED_HOST}]`, message: HARDCODED_HOST_MESSAGE },
+      { selector: `TemplateElement[value.raw=${HARDCODED_HOST}]`, message: HARDCODED_HOST_MESSAGE },
+    ],
+  },
+};
+
 // Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
 const playwrightFixturesConfig = {
   files: ["tests/e2e/**/*.ts"],
@@ -115,6 +132,7 @@ const eslintConfig = [
   isomorphicDomainConfig,
   playwrightFixturesConfig,
   oneComponentPerFileConfig,
+  noHardcodedHostsConfig,
 ];
 
 export default eslintConfig;

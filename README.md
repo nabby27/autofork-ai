@@ -180,6 +180,8 @@ Route protection has two levels: `src/middleware.ts` redirects to sign-in when t
 
 - One React component per file. Generated shadcn components (`src/shadcn`) are excluded.
   Enforced by: ESLint · react/no-multi-comp
+- Hosts and ports are never hardcoded (`localhost`, `127.0.0.1`, `0.0.0.0`): URLs come from environment config.
+  Enforced by: ESLint · no-restricted-syntax
 
 ## Tests
 
