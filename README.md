@@ -48,7 +48,7 @@ Next.js loads `.env.development.local` for `next dev` and `.env.test.local` when
 | `MAILER_DRIVER` | `resend` sends real emails; `filesystem` writes them as JSON files instead | `filesystem` |
 | `MAILER_FILESYSTEM_DIR` | Folder used by the `filesystem` mailer | `.mailbox` |
 | `RESEND_API_KEY` | Resend API key | — |
-| `EMAIL_FROM` | Sender of transactional emails (quote it) | `"AutoFork <onboarding@resend.dev>"` |
+| `EMAIL_FROM` | Sender of transactional emails (quote it). Must use a domain verified in Resend (`mail.autofork.ai`); Resend's sandbox sender `onboarding@resend.dev` only delivers to the Resend account owner | `"AutoFork <noreply@mail.autofork.ai>"` |
 | `GSHEET_*`, `SLACK_*` | Waitlist lead capture (`/api/lead`). Can be empty locally | — |
 
 ### `.env.development.local`
@@ -63,7 +63,7 @@ GOOGLE_CLIENT_SECRET=
 MAILER_DRIVER=filesystem
 MAILER_FILESYSTEM_DIR=.mailbox
 RESEND_API_KEY=
-EMAIL_FROM="AutoFork <onboarding@resend.dev>"
+EMAIL_FROM="AutoFork <noreply@mail.autofork.ai>"
 GSHEET_CLIENT_EMAIL=
 GSHEET_PRIVATE_KEY=
 GSHEET_PROJECT_ID=
@@ -89,7 +89,7 @@ MAILER_DRIVER=filesystem
 MAILER_FILESYSTEM_DIR=.mailbox-test
 # Real Resend API key: required by the ResendMailer integration test
 RESEND_API_KEY=
-EMAIL_FROM="AutoFork <onboarding@resend.dev>"
+EMAIL_FROM="AutoFork <noreply@mail.autofork.ai>"
 GSHEET_CLIENT_EMAIL=
 GSHEET_PRIVATE_KEY=
 GSHEET_PROJECT_ID=
