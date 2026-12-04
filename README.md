@@ -176,6 +176,11 @@ The frontend lives in `src/app`. Components sit next to the route that uses them
 
 Route protection has two levels: `src/middleware.ts` redirects to sign-in when there is no session cookie (optimistic, not a security check), and the dashboard layout validates the session against the database.
 
+## Code conventions
+
+- One React component per file. Generated shadcn components (`src/shadcn`) are excluded.
+  Enforced by: ESLint · react/no-multi-comp
+
 ## Tests
 
 The suite follows the test pyramid: most cases run in fast unit and component tests, adapters are checked against real infrastructure, and a few end-to-end tests prove that whole journeys are wired together.

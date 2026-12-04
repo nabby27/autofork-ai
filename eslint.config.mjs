@@ -81,6 +81,16 @@ const isomorphicDomainConfig = {
   },
 };
 
+// Convention: one React component per file (README · Code conventions).
+// src/shadcn is excluded: the shadcn CLI generates and owns those files.
+const oneComponentPerFileConfig = {
+  files: ["src/**/*.tsx", "tests/**/*.tsx"],
+  ignores: ["src/shadcn/**"],
+  rules: {
+    "react/no-multi-comp": ["error", { ignoreStateless: false }],
+  },
+};
+
 // Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
 const playwrightFixturesConfig = {
   files: ["tests/e2e/**/*.ts"],
@@ -104,6 +114,7 @@ const eslintConfig = [
   architectureConfig,
   isomorphicDomainConfig,
   playwrightFixturesConfig,
+  oneComponentPerFileConfig,
 ];
 
 export default eslintConfig;
