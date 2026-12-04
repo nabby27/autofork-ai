@@ -144,6 +144,14 @@ const noModuleMocksConfig = {
   },
 };
 
+const noDirectUserInsertConfig = {
+  files: ["**/*.{ts,tsx,mts}"],
+  ignores: ["tests/lint/**"],
+  rules: {
+    "autofork/no-direct-user-insert": "error",
+  },
+};
+
 // Playwright fixtures receive a `use` callback that rules-of-hooks mistakes for React's `use` hook.
 const playwrightFixturesConfig = {
   files: ["tests/e2e/**/*.ts"],
@@ -172,6 +180,7 @@ const eslintConfig = [
   noGenericFoldersConfig,
   unitTestsScopeConfig,
   noModuleMocksConfig,
+  noDirectUserInsertConfig,
 ];
 
 export default eslintConfig;
