@@ -187,6 +187,9 @@ Route protection has two levels: `src/middleware.ts` redirects to sign-in when t
 - No generic folders (`lib`, `utils`, `helpers`, `hooks`) in `src`: folders are named after what their code does. `src/shadcn` is excluded (its folders come from `components.json`).
   Enforced by: ESLint · autofork/no-generic-folders
 
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
+  Enforced by: commitlint · @commitlint/config-conventional (`commit-msg` hook, installed by `npm install`)
+
 ## Tests
 
 The suite follows the test pyramid: most cases run in fast unit and component tests, adapters are checked against real infrastructure, and a few end-to-end tests prove that whole journeys are wired together.
