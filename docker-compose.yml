@@ -1,15 +1,30 @@
+# Only the databases run in Docker; Node runs on the host (see README).
 services:
-  autofork:
-    image: node:24
-    container_name: autofork
-    working_dir: '/app'
+  postgres:
+    image: postgres:17
+    container_name: autofork_postgres
+    environment:
+      POSTGRES_USER: autofork
+      POSTGRES_PASSWORD: autofork
+      POSTGRES_DB: autofork
     ports:
-      - 3000:3000
+      - 5432:5432
     volumes:
-      - .:/app
-    networks:
-      - autofork__network
+      - autofork__postgres_data:/var/lib/postgresql/data
 
-networks:
-  autofork__network:
-    name: autofork__network
+  postgres_test:
+    image: postgres:17
+    container_name: autofork_postgres_test
+    environment:
+      POSTGRES_USER: autofork
+      POSTGRES_PASSWORD: autofork
+      POSTGRES_DB: autofork_test
+    ports:
+      - 5433:5432
+    # In memory: fast, and emptied whenever the container stops.
+    tmpfs:
+      - /var/lib/postgresql/data
+
+volumes:
+  autofork__postgres_data:
+    name: autofork__postgres_data

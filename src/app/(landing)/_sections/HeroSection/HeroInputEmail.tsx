@@ -6,7 +6,7 @@ import { useState } from "react"
 import { Button } from "@/shadcn/components/ui/button"
 import { Input } from "@/shadcn/components/ui/input"
 import { CheckCircle, Loader2 } from "lucide-react"
-import { useUTMParams } from "@/hooks/useUTMParams"
+import { useUTMParams } from "@/app/_marketing/useUTMParams"
 
 const contextUTMs = {
     utm_content: "hero_section",

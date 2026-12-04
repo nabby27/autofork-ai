@@ -1,5 +1,5 @@
 import { SERVER_CONFIG } from "@/config/serverConfig";
-import { UTMs } from "@/hooks/useUTMParams";
+import { UTMs } from "@/app/_marketing/useUTMParams";
 import { google } from "googleapis";
 import { NextRequest, NextResponse } from "next/server";
 

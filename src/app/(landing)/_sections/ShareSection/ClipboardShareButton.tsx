@@ -4,6 +4,7 @@ import { Button } from "@/shadcn/components/ui/button"
 import { useEffect, useState } from "react"
 import { CheckIcon, Loader2Icon } from "lucide-react"
 import { CLIENT_CONFIG } from "@/config/clientConfig"
+import { CopyIcon } from "./CopyIcon"
 
 export function ClipboardShareButton() {
     const [isCopied, setIsCopied] = useState(false)
@@ -68,18 +69,5 @@ export function ClipboardShareButton() {
             <span>Copy Link</span>
         </Button>
                
-    )
-}
-
-const CopyIcon = () => {
-    return (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-            />
-        </svg>
     )
 }

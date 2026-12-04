@@ -8,4 +8,11 @@ export const GLOBAL_CONFIG = {
         GITHUB_REPO_URL: "https://github.com/nabby27/autofork-ai",
         URL: process.env.NEXT_PUBLIC_APP_URL!,
     },
+    AUTH: {
+        SIGN_IN_PATH: "/sign-in",
+        REGISTER_PATH: "/register",
+        AFTER_LOGIN_PATH: "/dashboard",
+        EMAIL_VERIFIED_PATH: "/verify-email",
+        RESET_PASSWORD_PATH: "/reset-password",
+    },
 }

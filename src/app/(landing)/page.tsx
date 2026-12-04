@@ -7,7 +7,7 @@ import { CTASection } from "./_sections/CTASection/CTASection"
 import { ShareSection } from "./_sections/ShareSection/ShareSection"
 import { Header } from "./_components/Header"
 import { Footer } from "./_components/Footer"
-import { getMetadata } from "@/utils/metadata"
+import { getMetadata } from "@/app/_seo/metadata"
 
 export const metadata = getMetadata({
   alternates: {

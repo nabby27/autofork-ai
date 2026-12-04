@@ -1,6 +1,7 @@
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
+import boundaries from "eslint-plugin-boundaries";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -9,8 +10,81 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
+const architectureConfig = {
+  files: ["src/**/*.{ts,tsx}"],
+  ignores: ["src/core/shared/infrastructure/prisma/generated/**"],
+  plugins: { boundaries },
+  settings: {
+    "import/resolver": {
+      typescript: { alwaysTryTypes: true },
+    },
+    "boundaries/elements": [
+      { type: "core-domain", pattern: "src/core/*/domain", partialMatch: false, capture: ["context"] },
+      { type: "core-application", pattern: "src/core/*/application", partialMatch: false, capture: ["context"] },
+      { type: "core-infrastructure", pattern: "src/core/*/infrastructure", partialMatch: false, capture: ["context"] },
+      { type: "app", pattern: "src/app", partialMatch: false },
+    ],
+    "boundaries/files": [
+      { pattern: "src/core/*/index.ts", category: "core-index" },
+      { pattern: "src/core/*/container.ts", category: "core-container" },
+    ],
+  },
+  rules: {
+    "boundaries/dependencies": [2, {
+      default: "allow",
+      policies: [
+        {
+          from: { element: { type: "core-domain" } },
+          disallow: { to: { element: { types: ["core-application", "core-infrastructure", "app"] } } },
+          message: "domain must not depend on {{ to.element.types.[0] }}",
+        },
+        {
+          from: { element: { types: ["core-domain", "core-application"] } },
+          disallow: { to: { file: { categories: "core-index" } } },
+          message: "domain and application must not import a context's index.ts",
+        },
+        {
+          from: { element: { type: "core-application" } },
+          disallow: { to: { element: { types: ["core-infrastructure", "app"] } } },
+          message: "application may only depend on domain, not on {{ to.element.types.[0] }}",
+        },
+        {
+          from: { element: { type: "app" } },
+          disallow: { to: { element: { types: ["core-application", "core-infrastructure"] } } },
+          message: "app/ must import core contexts through their index.ts or domain/, not {{ to.element.types.[0] }}",
+        },
+        {
+          from: { element: { type: "app" } },
+          disallow: { to: { file: { categories: "core-container" } } },
+          message: "app/ must import core contexts through their index.ts (server-only guard), not container.ts",
+        },
+        {
+          from: { element: { types: ["core-domain", "core-application"] } },
+          disallow: { to: { file: { categories: "core-container" } } },
+          message: "domain and application must not import a context's container.ts",
+        },
+      ],
+    }],
+  },
+};
+
+const isomorphicDomainConfig = {
+  files: ["src/core/*/domain/**/*.{ts,tsx}"],
+  rules: {
+    "no-restricted-imports": ["error", {
+      patterns: [
+        { group: ["node:*", "fs", "fs/*", "path", "crypto", "os", "child_process", "http", "https", "net", "stream", "url", "util"], message: "domain must not depend on Node built-ins (it also runs in the browser)." },
+        { group: ["next", "next/*", "react", "react-dom", "server-only", "better-auth", "better-auth/*", "@prisma/*", "pg", "resend", "@react-email/*"], message: "domain must not depend on frameworks or server libraries." },
+      ],
+    }],
+  },
+};
+
 const eslintConfig = [
+  { ignores: ["src/core/shared/infrastructure/prisma/generated/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  architectureConfig,
+  isomorphicDomainConfig,
 ];
 
 export default eslintConfig;
