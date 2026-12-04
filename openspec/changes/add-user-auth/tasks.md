@@ -134,7 +134,7 @@
 
 ## 11. Final integration check
 
-- [ ] 11.1 Run the final check on fresh databases:
+- [x] 11.1 Run the final check on fresh databases:
   - `npm test` (unit, component, integration and e2e) is green, and so are `npm run lint` and `npm run build`. Report the number of tests per level.
   - Check by hand what is not automated: Google sign-in (a new account, and linking to an existing email account), the cancelled Google consent screen, a real email received through Resend, and the visual polish of the auth shell and sidebar at desktop and mobile widths.
 
