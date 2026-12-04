@@ -113,6 +113,17 @@ The system SHALL NOT show the sign-in or registration pages to a user who alread
 - **WHEN** a user with a valid session navigates to `/sign-in` or `/register`
 - **THEN** the user is redirected to `/dashboard`
 
+### Requirement: Account entry points on the landing page
+The landing page header SHALL offer links to sign in and to register to visitors without a session. For a user signed in with a verified email, those links SHALL be replaced by a link to the dashboard.
+
+#### Scenario: Visitor without a session
+- **WHEN** a visitor without a session opens the landing page
+- **THEN** the header shows a "Sign in" link to `/sign-in` and a "Register" link to `/register`
+
+#### Scenario: Signed-in user
+- **WHEN** a user signed in with a verified email opens the landing page
+- **THEN** the header shows a "Go to dashboard" link to `/dashboard` instead of the sign-in and register links
+
 ### Requirement: Protected authenticated area
 The system SHALL restrict `/dashboard` and every route under it to users with a valid session and a verified email. The session MUST be validated on the server before any protected content is rendered.
 

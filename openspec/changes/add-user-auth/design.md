@@ -144,6 +144,9 @@ src/core/
   - Right side: a brand panel with the purple → blue gradient, the value proposition, and the reused `AnimatedBeam` and `ShineBorder` accents. The primary button uses the gradient.
   - On small screens the panel is hidden.
   - "Continue with Google" sits above an "or" divider.
+- **Landing header:** the GitHub icon is replaced by "Sign in" (outline) and "Register" (brand gradient). For a signed-in user with a verified email, both are replaced by "Go to dashboard".
+  - The landing page reads the session on the server (`getCurrentUser`) and passes a plain `isSignedIn` flag to the header, so the header stays a simple, component-testable component.
+  - The right button shows on first paint, with no flicker. The cost is that the landing renders per request instead of being static.
 - **Dashboard:** the shadcn `sidebar` (`SidebarProvider`, `Sidebar`, `SidebarInset`, `SidebarTrigger`).
   - On desktop it can collapse to icons, and its open state is kept in a cookie. On mobile it opens as a sheet.
   - The header shows the logo; the navigation has "Home" only.

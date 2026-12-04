@@ -128,6 +128,10 @@
 - [x] 12.4 Add the Google sign-in integration tests with a fake token endpoint: new account, linking to a verified account, refusing an unverified one, cancelled consent, forged `state`. Verify: `npm run test:integration` passes.
 - [x] 12.5 Add the Google e2e journey (Playwright routes `accounts.google.com`; MSW preloaded into the e2e server answers the token endpoint), make registration go through the verification link, and have the `registeredUser` fixture verify its email. Verify: `npm run test:e2e` passes.
 
+## 13. Landing header entry points
+
+- [ ] 13.1 Replace the GitHub icon in the landing header with "Sign in" and "Register" links, or "Go to dashboard" when the visitor is signed in with a verified email. Verify: component tests of the header for both states, and the sign-in e2e journey checks "Go to dashboard" on the landing after signing in.
+
 ## 11. Final integration check
 
 - [ ] 11.1 Run the final check on fresh databases:

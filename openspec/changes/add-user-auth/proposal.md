@@ -16,6 +16,7 @@ AutoFork is a landing page with a waitlist and has no users. Before the product 
   - Sign out.
 - Send transactional emails through Resend, using React Email templates.
 - Add auth pages (`/sign-in`, `/register`, `/forgot-password`, `/reset-password`) in a split-screen layout: the form on one side and a brand panel matching the landing look on the other.
+- Replace the GitHub icon in the landing header with "Sign in" and "Register" links, or "Go to dashboard" for a signed-in user.
 - Add a protected `/dashboard` with a responsive shadcn sidebar. The signed-in user's info sits at the bottom and opens a menu that, for now, only holds "Sign out". The content area shows a greeting only.
 - Add a test setup that follows the test pyramid, organized like the code it tests:
   - Unit tests (Vitest) for domain objects and use cases, with test doubles built from Object Mothers.
