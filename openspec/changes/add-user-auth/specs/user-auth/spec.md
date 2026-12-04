@@ -15,7 +15,7 @@ The system SHALL let a visitor create an account with name, email, password and 
 
 #### Scenario: Email already in use
 - **WHEN** a visitor submits the registration form with an email that already belongs to an account
-- **THEN** no new account is created and the form shows an error together with a link to sign in instead
+- **THEN** no new account is created and the visitor sees the same "check your inbox" message as a new sign-up, so the response does not reveal which emails are registered
 
 #### Scenario: Invalid form input
 - **WHEN** a field has been edited or left and its value is invalid (malformed email, password shorter than 8 characters, or confirmation not matching)

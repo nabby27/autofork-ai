@@ -5,7 +5,6 @@ import { SignInForm } from '@/app/(auth)/sign-in/_components/SignInForm'
 import { EmailMother } from '../../../shared/EmailMother'
 import { PasswordMother } from '../../../shared/PasswordMother'
 import { FakeAuthClient } from '../../_auth/FakeAuthClient'
-import { router } from '../../_next/nextNavigationDouble'
 
 function renderForm({ redirectTo = null, authClient = new FakeAuthClient() }: { redirectTo?: string | null; authClient?: FakeAuthClient } = {}) {
     render(<SignInForm redirectTo={redirectTo} authClient={authClient} />)
@@ -29,16 +28,26 @@ describe('SignInForm', () => {
         expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument()
     })
 
-    it('signs the user in and sends them to the requested destination', async () => {
+    it('signs the user in towards the requested destination', async () => {
         const { user, authClient } = renderForm({ redirectTo: '/dashboard/anything' })
         const email = EmailMother.random()
         const password = PasswordMother.valid()
 
         await signIn(user, email, password)
 
-        expect(authClient.callsTo('signIn.email')).toEqual([{ email, password }])
-        expect(router.push).toHaveBeenCalledWith('/dashboard/anything')
-        expect(router.refresh).toHaveBeenCalled()
+        expect(authClient.callsTo('signIn.email')).toEqual([{ email, password, callbackURL: '/verify-email?redirectTo=%2Fdashboard%2Fanything' }])
+    })
+
+    it('asks a user whose email is not verified to check their inbox', async () => {
+        const authClient = new FakeAuthClient().failWith('signIn.email', 'EMAIL_NOT_VERIFIED')
+        const { user } = renderForm({ authClient })
+        const email = EmailMother.random()
+
+        await signIn(user, email, PasswordMother.valid())
+
+        expect(screen.getByRole('heading', { name: 'Check your inbox' })).toBeInTheDocument()
+        expect(screen.getByText(email)).toBeInTheDocument()
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     })
 
     it('explains wrong credentials and links to registration, keeping the destination', async () => {
@@ -49,7 +58,6 @@ describe('SignInForm', () => {
 
         expect(screen.getByRole('alert')).toHaveTextContent('Wrong email or password.')
         expect(screen.getByRole('link', { name: 'create one' })).toHaveAttribute('href', '/register?redirectTo=%2Fdashboard%2Fanything')
-        expect(router.push).not.toHaveBeenCalled()
     })
 
     it('lets the user dismiss the error', async () => {

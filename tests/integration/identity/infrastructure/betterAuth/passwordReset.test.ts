@@ -5,7 +5,7 @@ import { EmailMother } from '../../../../shared/EmailMother'
 import { Mailbox } from '../../../../shared/Mailbox'
 import { PasswordMother } from '../../../../shared/PasswordMother'
 import { RegistrationMother } from '../../../../shared/RegistrationMother'
-import { signInAndGetSessionHeaders, signUpAndGetSessionHeaders } from './sessionHeaders'
+import { registerVerifiedAndSignIn, signInAndGetSessionHeaders } from './betterAuthUsers'
 
 const RESET_SUBJECT = 'Reset your AutoFork password'
 
@@ -37,7 +37,7 @@ describe('Better Auth password reset', () => {
 
     it('changes the password and revokes every session', async () => {
         const registration = RegistrationMother.create()
-        const signUpSession = await signUpAndGetSessionHeaders(registration)
+        const firstDeviceSession = await registerVerifiedAndSignIn(registration)
         const otherDeviceSession = await signInAndGetSessionHeaders(registration.email, registration.password)
         await auth.api.requestPasswordReset({ body: { email: registration.email, redirectTo: '/reset-password' } })
         const resetEmail = await new Mailbox().waitForLatest(registration.email, { subject: RESET_SUBJECT })
@@ -45,7 +45,7 @@ describe('Better Auth password reset', () => {
 
         await auth.api.resetPassword({ body: { newPassword, token: resetTokenIn(Mailbox.linkIn(resetEmail)) } })
 
-        for (const session of [signUpSession, otherDeviceSession]) {
+        for (const session of [firstDeviceSession, otherDeviceSession]) {
             await expect(new BetterAuthCurrentUserProvider(auth, async () => session).current()).resolves.toBeNull()
         }
         await expect(auth.api.signInEmail({ body: { email: registration.email, password: registration.password } })).rejects.toBeDefined()

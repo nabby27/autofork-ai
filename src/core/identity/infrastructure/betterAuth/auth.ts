@@ -28,8 +28,8 @@ export const auth = betterAuth({
     database: prismaAdapter(prisma, { provider: 'postgresql' }),
     emailAndPassword: {
         enabled: true,
-        autoSignIn: true,
-        requireEmailVerification: false,
+        // Required so Google sign-in can always link to an existing account: Better Auth refuses to link to unverified ones.
+        requireEmailVerification: true,
         minPasswordLength: PasswordPolicy.MIN_LENGTH,
         resetPasswordTokenExpiresIn: 60 * 60,
         revokeSessionsOnPasswordReset: true,
@@ -39,6 +39,7 @@ export const auth = betterAuth({
     },
     emailVerification: {
         sendOnSignUp: true,
+        sendOnSignIn: true,
         autoSignInAfterVerification: true,
         expiresIn: 60 * 60 * 24,
         sendVerificationEmail: async ({ user, url }) => {

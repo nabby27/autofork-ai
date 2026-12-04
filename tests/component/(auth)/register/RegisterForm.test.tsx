@@ -6,7 +6,6 @@ import { EmailMother } from '../../../shared/EmailMother'
 import { PasswordMother } from '../../../shared/PasswordMother'
 import { RegistrationMother, type Registration } from '../../../shared/RegistrationMother'
 import { FakeAuthClient } from '../../_auth/FakeAuthClient'
-import { router } from '../../_next/nextNavigationDouble'
 
 function renderForm({ redirectTo = null, authClient = new FakeAuthClient() }: { redirectTo?: string | null; authClient?: FakeAuthClient } = {}) {
     render(<RegisterForm redirectTo={redirectTo} authClient={authClient} />)
@@ -44,40 +43,29 @@ describe('RegisterForm', () => {
         expect(submitButton()).toBeDisabled()
     })
 
-    it('signs the user up and sends them to the requested destination', async () => {
+    it('signs the user up and asks them to confirm their email', async () => {
         const { user, authClient } = renderForm({ redirectTo: '/dashboard/welcome' })
         const registration = RegistrationMother.create()
 
         await fill(user, registration)
         await user.click(submitButton())
 
-        expect(authClient.callsTo('signUp.email')).toEqual([{ ...registration, callbackURL: '/verify-email' }])
-        expect(router.push).toHaveBeenCalledWith('/dashboard/welcome')
+        expect(authClient.callsTo('signUp.email')).toEqual([{ ...registration, callbackURL: '/verify-email?redirectTo=%2Fdashboard%2Fwelcome' }])
+        expect(screen.getByRole('heading', { name: 'Check your inbox' })).toBeInTheDocument()
+        expect(screen.getByText(registration.email)).toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: 'Create account' })).not.toBeInTheDocument()
     })
 
-    it('ignores an unsafe destination and goes to the dashboard', async () => {
-        const { user } = renderForm({ redirectTo: 'https://evil.example' })
+    it('never puts an unsafe destination in the verification link', async () => {
+        const { user, authClient } = renderForm({ redirectTo: 'https://evil.example' })
 
         await fill(user, RegistrationMother.create())
         await user.click(submitButton())
 
-        expect(router.push).toHaveBeenCalledWith('/dashboard')
+        expect(authClient.callsTo('signUp.email')[0]).toMatchObject({ callbackURL: '/verify-email' })
     })
 
-    it('offers to sign in instead when the email is already in use', async () => {
-        const authClient = new FakeAuthClient().failWith('signUp.email', 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL')
-        const { user } = renderForm({ redirectTo: '/dashboard/welcome', authClient })
-
-        await fill(user, RegistrationMother.create())
-        await user.click(submitButton())
-
-        const alert = screen.getByRole('alert')
-        expect(alert).toHaveTextContent('An account with this email already exists.')
-        expect(screen.getByRole('link', { name: 'Sign in instead' })).toHaveAttribute('href', '/sign-in?redirectTo=%2Fdashboard%2Fwelcome')
-        expect(router.push).not.toHaveBeenCalled()
-    })
-
-    it('shows a generic error for any other failure, and it can be dismissed', async () => {
+    it('shows an error when sign-up fails, and it can be dismissed', async () => {
         const authClient = new FakeAuthClient().failWith('signUp.email', 'INTERNAL_SERVER_ERROR')
         const { user } = renderForm({ authClient })
 

@@ -1,6 +1,6 @@
 import type { AuthClient } from '@/app/_auth/authClient'
 
-type Method = 'signUp.email' | 'signIn.email' | 'signIn.social' | 'requestPasswordReset' | 'resetPassword' | 'signOut'
+type Method = 'signUp.email' | 'signIn.email' | 'signIn.social' | 'requestPasswordReset' | 'resetPassword' | 'sendVerificationEmail' | 'signOut'
 type Result = { error: { code?: string; message?: string } | null }
 
 export class FakeAuthClient implements AuthClient {
@@ -23,6 +23,7 @@ export class FakeAuthClient implements AuthClient {
     }
     requestPasswordReset = async (input: unknown) => this.respond('requestPasswordReset', input)
     resetPassword = async (input: unknown) => this.respond('resetPassword', input)
+    sendVerificationEmail = async (input: unknown) => this.respond('sendVerificationEmail', input)
     signOut = async () => this.respond('signOut', undefined)
 
     private async respond(method: Method, input: unknown): Promise<Result> {

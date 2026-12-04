@@ -17,14 +17,14 @@ export const getCurrentUser = cache((): Promise<User | null> => getCurrentUserUs
 
 export async function requireCurrentUser(): Promise<User> {
     const user = await getCurrentUser()
-    if (!user) {
+    if (!user?.isEmailVerified()) {
         redirect(SERVER_CONFIG.AUTH_PATHS.SIGN_IN_PATH)
     }
     return user
 }
 
 export async function redirectIfSignedIn(): Promise<void> {
-    if (await getCurrentUser()) {
+    if ((await getCurrentUser())?.isEmailVerified()) {
         redirect(SERVER_CONFIG.AUTH_PATHS.AFTER_LOGIN_PATH)
     }
 }
