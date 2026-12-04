@@ -164,9 +164,13 @@ The domain holds our own business rules, not Better Auth's (which owns hashing, 
 Rules, enforced by ESLint (`npm run lint`):
 
 - `domain` imports nothing from `application`, `infrastructure`, `container.ts` or `index.ts`.
+  Enforced by: ESLint · boundaries/dependencies
 - `domain` is isomorphic: no Node built-ins and no frameworks or server libraries, so client components can use it.
+  Enforced by: ESLint · no-restricted-imports (src/core/*/domain)
 - `application` imports only `domain`.
+  Enforced by: ESLint · boundaries/dependencies
 - `src/app` imports a context through its `index.ts` or its `domain/`, never `application`, `infrastructure` or `container.ts`.
+  Enforced by: ESLint · boundaries/dependencies
 
 The frontend lives in `src/app`. Components sit next to the route that uses them (`_components/`). Code shared between route groups goes in private folders named after what it does: `_auth/` (auth client, auth links), `_seo/`, `_marketing/`.
 
