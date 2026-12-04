@@ -59,6 +59,8 @@
   - `sendResetPassword` sends the reset email (see decision 6)
 - **`emailVerification`:** `sendOnSignUp: true`, `sendOnSignIn: true` (a refused sign-in sends a new link), `autoSignInAfterVerification: true` (the link signs the user in), `expiresIn: 86400`, and `sendVerificationEmail`.
 - **Why verification is required.** Better Auth only links a Google identity to an existing account whose email is verified (`requireLocalEmailVerified`, on by default). It stops someone from registering another person's email with their own password and keeping access once that person signs in with Google. With verification required, every account that can sign in is verified, so Google sign-in always links when the emails match. Accounts are matched by email only, and Google's email must be verified too (Google is a trusted provider).
+- **Signing up with an email already in use.** With verification required, Better Auth answers it exactly like a new sign-up and creates no second account, so the response does not reveal which emails are registered (the same rule as password recovery). The form shows the usual "check your inbox" message.
+  - Better Auth can also email the real owner ("someone tried to sign up with your email") through `onExistingUserSignUp`. It was left out for now.
 - **Google.** `socialProviders.google` with `clientId` and `clientSecret`. `account.accountLinking: { enabled: true, trustedProviders: ["google"] }` links accounts that share an email. Google emails are already verified, so linking is safe.
 - **Defaults kept.** `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are read from the environment and not repeated in config. Rate limiting uses Better Auth's defaults.
 - **No plugins** for organization, admin or jwt.
@@ -126,6 +128,9 @@ src/core/
 
 ### 6. Email delivery
 - **Sending.** The Resend SDK sends emails from `EMAIL_FROM`. Templates are React Email components (`VerifyEmail`, `ResetPassword`) under `core/notifications/infrastructure/templates`; the preview command uses `--dir` to find them there.
+- **Sending domain.** Emails come from `noreply@mail.autofork.ai`, a subdomain verified in Resend (SPF, DKIM and bounce records live under the subdomain).
+  - A subdomain keeps the sending reputation apart from `autofork.ai`, and its DNS records do not clash with the root domain's.
+  - Resend's sandbox sender `onboarding@resend.dev` is not used: it only delivers to the owner of the Resend account.
 - **Rendering is a port.** `TransactionalEmail` says what the email is; the `EmailRenderer` port turns it into an `EmailMessage`. `ReactEmailRenderer` is the adapter.
 - **Two `Mailer` adapters, chosen by `MAILER_DRIVER` in the composition root.**
   - `resend` is used in production.
