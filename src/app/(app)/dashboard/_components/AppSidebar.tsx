@@ -1,11 +1,11 @@
-"use client"
+'use client'
 
-import { House } from "lucide-react"
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import type { UserPrimitives } from "@/core/identity/domain/User"
+import { House } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import type { UserPrimitives } from '@/core/identity/domain/User'
 import {
     Sidebar,
     SidebarContent,
@@ -17,10 +17,10 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarRail,
-} from "@/shadcn/components/ui/sidebar"
-import { NavUser } from "./NavUser"
+} from '@/shadcn/components/ui/sidebar'
+import { NavUser } from './NavUser'
 
-const navigation = [{ title: "Home", href: "/dashboard", icon: House }]
+const navigation = [{ title: 'Home', href: '/dashboard', icon: House }]
 
 export function AppSidebar({ user }: { user: UserPrimitives }) {
     const pathname = usePathname()

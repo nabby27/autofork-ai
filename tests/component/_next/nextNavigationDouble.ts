@@ -1,4 +1,4 @@
-import { vi } from "vitest"
+import { vi } from 'vitest'
 
 export const router = {
     push: vi.fn(),
@@ -9,10 +9,10 @@ export const router = {
     prefetch: vi.fn(),
 }
 
-const location = { pathname: "/", searchParams: new URLSearchParams() }
+const location = { pathname: '/', searchParams: new URLSearchParams() }
 
 export function setCurrentUrl(pathWithQuery: string) {
-    const [pathname, query = ""] = pathWithQuery.split("?")
+    const [pathname, query = ''] = pathWithQuery.split('?')
     location.pathname = pathname
     location.searchParams = new URLSearchParams(query)
 }
@@ -27,5 +27,5 @@ export const nextNavigationDouble = {
 
 export function resetNextNavigationDouble() {
     Object.values(router).forEach((fn) => fn.mockReset())
-    setCurrentUrl("/")
+    setCurrentUrl('/')
 }

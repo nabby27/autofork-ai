@@ -1,17 +1,17 @@
-"use client"
+'use client'
 
-import { zodResolver } from "@hookform/resolvers/zod"
-import { MailCheck } from "lucide-react"
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { z } from "zod"
-import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/shadcn/components/ui/form"
-import { Input } from "@/shadcn/components/ui/input"
-import { AuthErrorAlert } from "../../_components/AuthErrorAlert"
-import { emailField } from "../../_components/authFields"
-import { BusyButton } from "../../_components/BusyButton"
+import { zodResolver } from '@hookform/resolvers/zod'
+import { MailCheck } from 'lucide-react'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { z } from 'zod'
+import { authClient as defaultAuthClient, type AuthClient } from '@/app/_auth/authClient'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shadcn/components/ui/form'
+import { Input } from '@/shadcn/components/ui/input'
+import { AuthErrorAlert } from '../../_components/AuthErrorAlert'
+import { emailField } from '../../_components/authFields'
+import { BusyButton } from '../../_components/BusyButton'
 
 const forgotPasswordSchema = z.object({ email: emailField })
 type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>
@@ -21,8 +21,8 @@ export function ForgotPasswordForm({ authClient = defaultAuthClient }: { authCli
     const [failed, setFailed] = useState(false)
     const form = useForm<ForgotPasswordValues>({
         resolver: zodResolver(forgotPasswordSchema),
-        mode: "onTouched",
-        defaultValues: { email: "" },
+        mode: 'onTouched',
+        defaultValues: { email: '' },
     })
     const { isSubmitting, isValid } = form.formState
 

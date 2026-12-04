@@ -1,4 +1,4 @@
-import { InvalidValueError } from "./InvalidValueError"
+import { InvalidValueError } from './InvalidValueError'
 
 export class Email {
     private static readonly PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

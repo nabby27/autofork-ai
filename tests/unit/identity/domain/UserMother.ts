@@ -1,7 +1,7 @@
-import { faker } from "@faker-js/faker"
-import { User, type UserPrimitives } from "@/core/identity/domain/User"
-import { EmailMother } from "../../../shared/EmailMother"
-import { NameMother } from "../../../shared/NameMother"
+import { faker } from '@faker-js/faker'
+import { User, type UserPrimitives } from '@/core/identity/domain/User'
+import { EmailMother } from '../../../shared/EmailMother'
+import { NameMother } from '../../../shared/NameMother'
 
 export class UserMother {
     static primitives(overrides: Partial<UserPrimitives> = {}): UserPrimitives {
@@ -24,6 +24,6 @@ export class UserMother {
     }
 
     static withoutName(): User {
-        return this.create({ name: "" })
+        return this.create({ name: '' })
     }
 }

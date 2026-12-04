@@ -5,8 +5,8 @@ import {
     CheckCircle,
     Mic,
     Languages,
-} from "lucide-react"
-import { FeatureCard } from "./FeatureCard"
+} from 'lucide-react'
+import { FeatureCard } from './FeatureCard'
 
 const features: {
     title: string
@@ -15,40 +15,40 @@ const features: {
     color: 'purple' | 'blue' | 'green' | 'orange' | 'pink' | 'yellow'
 }[] = [
     {
-        title: "Multi-Language Output",
-        description: "Effortlessly translate your content into multiple languages—without losing your style.",
+        title: 'Multi-Language Output',
+        description: 'Effortlessly translate your content into multiple languages—without losing your style.',
         icon: <Languages className="w-6 h-6 text-purple-600" />,
-        color: "purple"
+        color: 'purple'
     },
     {
-        title: "Crystal-Clear Transcription",
-        description: " Accurate results from any audio: interviews, webinars, podcasts, or livestreams.",
+        title: 'Crystal-Clear Transcription',
+        description: ' Accurate results from any audio: interviews, webinars, podcasts, or livestreams.',
         icon: <Mic className="w-6 h-6 text-blue-600" />,
-        color: "blue"
+        color: 'blue'
     },
     {
-        title: "Fast Turnaround",
-        description: "Generate publish-ready content in minutes, not hours.",
+        title: 'Fast Turnaround',
+        description: 'Generate publish-ready content in minutes, not hours.',
         icon: <Zap className="w-6 h-6 text-green-600" />,
-        color: "green"
+        color: 'green'
     },
     {
-        title: "Multiple Content Types",
-        description: "Twitter threads, blog posts, LinkedIn articles, emails, Instagram captions—you name it.",
+        title: 'Multiple Content Types',
+        description: 'Twitter threads, blog posts, LinkedIn articles, emails, Instagram captions—you name it.',
         icon: <FileText className="w-6 h-6 text-orange-600" />,
-        color: "orange"
+        color: 'orange'
     },
     {
-        title: "Platform Optimization",
-        description: "Each piece is fine-tuned for the platform&apos;s ideal format, tone and length.",
+        title: 'Platform Optimization',
+        description: 'Each piece is fine-tuned for the platform&apos;s ideal format, tone and length.',
         icon: <Globe className="w-6 h-6 text-pink-600" />,
-        color: "pink"
+        color: 'pink'
     },
     {
-        title: "Ready to Publish",
-        description: "No extra editing. Just copy, paste, and share.",
+        title: 'Ready to Publish',
+        description: 'No extra editing. Just copy, paste, and share.',
         icon: <CheckCircle className="w-6 h-6 text-yellow-600" />,
-        color: "yellow"
+        color: 'yellow'
     }
 ]
 

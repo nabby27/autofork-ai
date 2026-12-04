@@ -1,6 +1,6 @@
-import type { EmailRenderer } from "@/core/notifications/domain/EmailRenderer"
-import type { Mailer } from "@/core/notifications/domain/Mailer"
-import { User, type UserPrimitives } from "../domain/User"
+import type { EmailRenderer } from '@/core/notifications/domain/EmailRenderer'
+import type { Mailer } from '@/core/notifications/domain/Mailer'
+import { User, type UserPrimitives } from '../domain/User'
 
 export type SendEmailVerificationRequest = {
     user: UserPrimitives
@@ -15,7 +15,7 @@ export class SendEmailVerification {
 
     async run({ user: userPrimitives, url }: SendEmailVerificationRequest): Promise<void> {
         const user = User.fromPrimitives(userPrimitives)
-        const message = await this.renderer.render({ type: "email-verification", to: user.email, name: user.displayName(), url })
+        const message = await this.renderer.render({ type: 'email-verification', to: user.email, name: user.displayName(), url })
         await this.mailer.send(message)
     }
 }

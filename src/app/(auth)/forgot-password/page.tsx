@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import { AuthHeading } from "../_components/AuthHeading"
-import { AuthSwitchLink } from "../_components/AuthSwitchLink"
-import { ForgotPasswordForm } from "./_components/ForgotPasswordForm"
+import type { Metadata } from 'next'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import { AuthHeading } from '../_components/AuthHeading'
+import { AuthSwitchLink } from '../_components/AuthSwitchLink'
+import { ForgotPasswordForm } from './_components/ForgotPasswordForm'
 
-export const metadata: Metadata = { title: "Reset your password" }
+export const metadata: Metadata = { title: 'Reset your password' }
 
 export default function ForgotPasswordPage() {
     return (

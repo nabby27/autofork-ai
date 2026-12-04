@@ -1,20 +1,20 @@
-"use client"
+'use client'
 
-import type React from "react"
+import type React from 'react'
 
-import { useState } from "react"
-import { Button } from "@/shadcn/components/ui/button"
-import { Input } from "@/shadcn/components/ui/input"
-import { CheckCircle, Loader2 } from "lucide-react"
-import { useUTMParams } from "@/app/_marketing/useUTMParams"
+import { useState } from 'react'
+import { Button } from '@/shadcn/components/ui/button'
+import { Input } from '@/shadcn/components/ui/input'
+import { CheckCircle, Loader2 } from 'lucide-react'
+import { useUTMParams } from '@/app/_marketing/useUTMParams'
 
 const contextUTMs = {
-    utm_content: "cta_section",
-    utm_term: "get-early-access",
+    utm_content: 'cta_section',
+    utm_term: 'get-early-access',
 }
 
 export function CTAInputEmail() {
-    const [email, setEmail] = useState("")
+    const [email, setEmail] = useState('')
     const [isSubmitted, setIsSubmitted] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
 
@@ -25,13 +25,13 @@ export function CTAInputEmail() {
         if (email && !isLoading) {
             setIsLoading(true)
             try {
-                await fetch("/api/lead", {
-                    method: "POST",
+                await fetch('/api/lead', {
+                    method: 'POST',
                     body: JSON.stringify({ email, utms }),
                 })
                 setIsSubmitted(true)
             } catch (error) {
-                console.error("Error submitting email:", error)
+                console.error('Error submitting email:', error)
             } finally {
                 setIsLoading(false)
             }
@@ -58,7 +58,7 @@ export function CTAInputEmail() {
                 disabled={isLoading || isSubmitted}
             >
                 {isLoading && <Loader2 className="w-4 h-4 animate-spin mr-2" />}
-                {isSubmitted ? <CheckCircle className="w-4 h-4" /> : isLoading ? "Submitting..." : "Get Early Access"}
+                {isSubmitted ? <CheckCircle className="w-4 h-4" /> : isLoading ? 'Submitting...' : 'Get Early Access'}
             </Button>
         </form>
     )

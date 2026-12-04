@@ -2,8 +2,8 @@ import {
     Zap,
     Users,
     MessageSquare,
-} from "lucide-react"
-import { EarlyAccessAdvantageCard } from "./EarlyAccessAdvantageCard"
+} from 'lucide-react'
+import { EarlyAccessAdvantageCard } from './EarlyAccessAdvantageCard'
 
 const advantages: {
     title: string
@@ -12,22 +12,22 @@ const advantages: {
     color: 'purple' | 'blue' | 'green'
 }[] = [
     {
-        title: "Shape the Product",
-        description: "Your input will directly influence features, workflows, and the overall user experience.",
+        title: 'Shape the Product',
+        description: 'Your input will directly influence features, workflows, and the overall user experience.',
         icon: <Users className="w-6 h-6 text-purple-600" />,
-        color: "purple"
+        color: 'purple'
     },
     {
-        title: "First Access",
-        description: "Get exclusive early access to AutoFork before it&apos;s available to the general public.",
+        title: 'First Access',
+        description: 'Get exclusive early access to AutoFork before it&apos;s available to the general public.',
         icon: <Zap className="w-6 h-6 text-blue-600" />,
-        color: "blue"
+        color: 'blue'
     },
     {
-        title: "Direct Line to Founders",
-        description: "Join our community of early adopters and get direct access to the founding team.",
+        title: 'Direct Line to Founders',
+        description: 'Join our community of early adopters and get direct access to the founding team.',
         icon: <MessageSquare className="w-6 h-6 text-green-600" />,
-        color: "green"
+        color: 'green'
     }
 ]
 

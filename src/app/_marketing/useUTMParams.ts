@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 const STORAGE_KEY = 'autofork.utm_params'
 
@@ -31,7 +31,7 @@ export function useUTMParams(contextUTMs: ContextUTMs): Partial<UTMs> {
 }
 
 function getSourceUTMsFromURL(): SourceUTMs | null {
-    if (typeof window === "undefined") return null
+    if (typeof window === 'undefined') return null
 
     const urlParams = new URLSearchParams(window.location.search)
     
@@ -50,7 +50,7 @@ function getSourceUTMsFromURL(): SourceUTMs | null {
 }
 
 function getStoredSourceUTMs(): SourceUTMs | null {
-    if (typeof window === "undefined") return null
+    if (typeof window === 'undefined') return null
 
     try {
         const stored = sessionStorage.getItem(STORAGE_KEY)
@@ -61,7 +61,7 @@ function getStoredSourceUTMs(): SourceUTMs | null {
 }
 
 function saveSourceUTMsToStorage(sourceUTMs: SourceUTMs): void {
-    if (typeof window === "undefined") return
+    if (typeof window === 'undefined') return
 
     try {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(sourceUTMs))

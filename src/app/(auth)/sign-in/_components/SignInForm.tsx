@@ -1,36 +1,36 @@
-"use client"
+'use client'
 
-import { zodResolver } from "@hookform/resolvers/zod"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { z } from "zod"
-import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient"
-import { postLoginDestination, withRedirectTo } from "@/app/_auth/authLinks"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/shadcn/components/ui/form"
-import { Input } from "@/shadcn/components/ui/input"
-import { AuthErrorAlert } from "../../_components/AuthErrorAlert"
-import { emailField } from "../../_components/authFields"
-import { BusyButton } from "../../_components/BusyButton"
-import { PasswordInput } from "../../_components/PasswordInput"
+import { zodResolver } from '@hookform/resolvers/zod'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { z } from 'zod'
+import { authClient as defaultAuthClient, type AuthClient } from '@/app/_auth/authClient'
+import { postLoginDestination, withRedirectTo } from '@/app/_auth/authLinks'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shadcn/components/ui/form'
+import { Input } from '@/shadcn/components/ui/input'
+import { AuthErrorAlert } from '../../_components/AuthErrorAlert'
+import { emailField } from '../../_components/authFields'
+import { BusyButton } from '../../_components/BusyButton'
+import { PasswordInput } from '../../_components/PasswordInput'
 
 const signInSchema = z.object({
     email: emailField,
-    password: z.string().min(1, "Enter your password."),
+    password: z.string().min(1, 'Enter your password.'),
 })
 
 type SignInValues = z.infer<typeof signInSchema>
-type SignInError = "wrong-credentials" | "unknown"
+type SignInError = 'wrong-credentials' | 'unknown'
 
 export function SignInForm({ redirectTo, authClient = defaultAuthClient }: { redirectTo: string | null; authClient?: AuthClient }) {
     const router = useRouter()
     const [error, setError] = useState<SignInError | null>(null)
     const form = useForm<SignInValues>({
         resolver: zodResolver(signInSchema),
-        mode: "onTouched",
-        defaultValues: { email: "", password: "" },
+        mode: 'onTouched',
+        defaultValues: { email: '', password: '' },
     })
     const { isSubmitting, isValid } = form.formState
 
@@ -38,7 +38,7 @@ export function SignInForm({ redirectTo, authClient = defaultAuthClient }: { red
         setError(null)
         const { error } = await authClient.signIn.email({ email, password })
         if (error) {
-            setError(error.code === "INVALID_EMAIL_OR_PASSWORD" ? "wrong-credentials" : "unknown")
+            setError(error.code === 'INVALID_EMAIL_OR_PASSWORD' ? 'wrong-credentials' : 'unknown')
             return
         }
         router.push(postLoginDestination(redirectTo))
@@ -50,8 +50,8 @@ export function SignInForm({ redirectTo, authClient = defaultAuthClient }: { red
             {error && (
                 <AuthErrorAlert title="Sign in failed" onDismiss={() => setError(null)}>
                     <p>
-                        {error === "wrong-credentials" ? "Wrong email or password." : "Something went wrong while signing in. Please try again."}{" "}
-                        If you do not have an account yet,{" "}
+                        {error === 'wrong-credentials' ? 'Wrong email or password.' : 'Something went wrong while signing in. Please try again.'}{' '}
+                        If you do not have an account yet,{' '}
                         <Link href={withRedirectTo(CLIENT_CONFIG.AUTH_PATHS.REGISTER_PATH, redirectTo)} className="font-medium underline">
                             create one
                         </Link>

@@ -1,20 +1,20 @@
-import { readdir, readFile } from "node:fs/promises"
-import path from "node:path"
+import { readdir, readFile } from 'node:fs/promises'
+import path from 'node:path'
 
 export type StoredEmail = { to: string; subject: string; html: string; text: string; sentAt: string }
 
 export class Mailbox {
-    constructor(private readonly directory = process.env.MAILER_FILESYSTEM_DIR ?? ".mailbox-test") {}
+    constructor(private readonly directory = process.env.MAILER_FILESYSTEM_DIR ?? '.mailbox-test') {}
 
     async emailsTo(recipient: string): Promise<StoredEmail[]> {
         let files: string[]
         try {
-            files = (await readdir(this.directory)).filter((file) => file.endsWith(".json")).sort()
+            files = (await readdir(this.directory)).filter((file) => file.endsWith('.json')).sort()
         } catch {
             return []
         }
         const emails = await Promise.all(
-            files.map(async (file) => JSON.parse(await readFile(path.join(this.directory, file), "utf8")) as StoredEmail),
+            files.map(async (file) => JSON.parse(await readFile(path.join(this.directory, file), 'utf8')) as StoredEmail),
         )
         return emails.filter((email) => email.to.toLowerCase() === recipient.toLowerCase())
     }
@@ -29,7 +29,7 @@ export class Mailbox {
             }
             await new Promise((resolve) => setTimeout(resolve, 200))
         }
-        throw new Error(`No email${subject ? ` "${subject}"` : ""} to ${recipient} after ${timeoutMs}ms`)
+        throw new Error(`No email${subject ? ` "${subject}"` : ''} to ${recipient} after ${timeoutMs}ms`)
     }
 
     static linkIn(email: StoredEmail): string {

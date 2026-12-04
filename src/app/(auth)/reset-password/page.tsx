@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
-import { AuthHeading } from "../_components/AuthHeading"
-import { LinkNoLongerWorks } from "../_components/LinkNoLongerWorks"
-import { ResetPasswordForm } from "./_components/ResetPasswordForm"
+import type { Metadata } from 'next'
+import { AuthHeading } from '../_components/AuthHeading'
+import { LinkNoLongerWorks } from '../_components/LinkNoLongerWorks'
+import { ResetPasswordForm } from './_components/ResetPasswordForm'
 
-export const metadata: Metadata = { title: "Choose a new password" }
+export const metadata: Metadata = { title: 'Choose a new password' }
 
 type ResetPasswordPageProps = { searchParams: Promise<{ token?: string; error?: string }> }
 
@@ -14,7 +14,7 @@ export default async function ResetPasswordPage({ searchParams }: ResetPasswordP
         return (
             <LinkNoLongerWorks
                 description="Password reset links work once and for one hour. Request a new one to choose a new password."
-                action={{ label: "Request a new link", href: "/forgot-password" }}
+                action={{ label: 'Request a new link', href: '/forgot-password' }}
             />
         )
     }

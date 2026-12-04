@@ -1,10 +1,10 @@
-"use client"
+'use client'
 
-import { ChevronsUpDown, LogOut } from "lucide-react"
-import { useRouter } from "next/navigation"
-import { authClient as defaultAuthClient, type AuthClient } from "@/app/_auth/authClient"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import { User, type UserPrimitives } from "@/core/identity/domain/User"
+import { ChevronsUpDown, LogOut } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { authClient as defaultAuthClient, type AuthClient } from '@/app/_auth/authClient'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import { User, type UserPrimitives } from '@/core/identity/domain/User'
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -12,9 +12,9 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@/shadcn/components/ui/dropdown-menu"
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/shadcn/components/ui/sidebar"
-import { UserIdentity } from "./UserIdentity"
+} from '@/shadcn/components/ui/dropdown-menu'
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/shadcn/components/ui/sidebar'
+import { UserIdentity } from './UserIdentity'
 
 type NavUserProps = {
     // Primitives because server components cannot pass class instances to client components.
@@ -49,7 +49,7 @@ export function NavUser({ user: userPrimitives, authClient = defaultAuthClient }
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                         className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-                        side={isMobile ? "bottom" : "right"}
+                        side={isMobile ? 'bottom' : 'right'}
                         align="end"
                         sideOffset={4}
                     >

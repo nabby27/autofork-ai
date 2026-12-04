@@ -1,15 +1,15 @@
-import type { Metadata } from "next"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import { redirectIfSignedIn } from "@/core/identity"
-import { CheckCircle2 } from "lucide-react"
-import { AuthHeading } from "../_components/AuthHeading"
-import { AuthSwitchLink } from "../_components/AuthSwitchLink"
-import { GoogleButton } from "../_components/GoogleButton"
-import { GoogleErrorNotice } from "../_components/GoogleErrorNotice"
-import { OrDivider } from "../_components/OrDivider"
-import { SignInForm } from "./_components/SignInForm"
+import type { Metadata } from 'next'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import { redirectIfSignedIn } from '@/core/identity'
+import { CheckCircle2 } from 'lucide-react'
+import { AuthHeading } from '../_components/AuthHeading'
+import { AuthSwitchLink } from '../_components/AuthSwitchLink'
+import { GoogleButton } from '../_components/GoogleButton'
+import { GoogleErrorNotice } from '../_components/GoogleErrorNotice'
+import { OrDivider } from '../_components/OrDivider'
+import { SignInForm } from './_components/SignInForm'
 
-export const metadata: Metadata = { title: "Sign in" }
+export const metadata: Metadata = { title: 'Sign in' }
 
 type SignInPageProps = { searchParams: Promise<{ redirectTo?: string; error?: string; passwordReset?: string }> }
 

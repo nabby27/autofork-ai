@@ -1,5 +1,5 @@
-import { faker } from "@faker-js/faker"
-import { PasswordPolicy } from "@/core/identity/domain/PasswordPolicy"
+import { faker } from '@faker-js/faker'
+import { PasswordPolicy } from '@/core/identity/domain/PasswordPolicy'
 
 export class PasswordMother {
     static valid(): string {

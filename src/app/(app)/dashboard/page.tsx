@@ -1,4 +1,4 @@
-import { requireCurrentUser } from "@/core/identity"
+import { requireCurrentUser } from '@/core/identity'
 
 export default async function DashboardPage() {
     const user = await requireCurrentUser()

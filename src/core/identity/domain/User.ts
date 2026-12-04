@@ -1,4 +1,4 @@
-import { Email } from "@/core/shared/domain/Email"
+import { Email } from '@/core/shared/domain/Email'
 
 export type UserPrimitives = {
     id: string
@@ -35,7 +35,7 @@ export class User {
             return this.email.value[0]!.toUpperCase()
         }
         const first = words[0]![0]!
-        const last = words.length > 1 ? words[words.length - 1]![0]! : ""
+        const last = words.length > 1 ? words[words.length - 1]![0]! : ''
         return `${first}${last}`.toUpperCase()
     }
 

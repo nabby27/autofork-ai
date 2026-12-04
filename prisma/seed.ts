@@ -1,11 +1,11 @@
-import { auth } from "@/core/identity/container"
-import { prisma } from "@/core/shared/infrastructure/prisma/prismaClient"
+import { auth } from '@/core/identity/container'
+import { prisma } from '@/core/shared/infrastructure/prisma/prismaClient'
 
 // Development user. Created through Better Auth so the password is hashed exactly as in a real sign-up.
 const DEV_USER = {
-    name: "AutoFork Dev",
-    email: "dev@autofork.test",
-    password: "autofork-dev",
+    name: 'AutoFork Dev',
+    email: 'dev@autofork.test',
+    password: 'autofork-dev',
 }
 
 async function seedDevUser() {

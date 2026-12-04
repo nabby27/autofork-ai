@@ -1,5 +1,5 @@
-import type { EmailMessage } from "@/core/notifications/domain/EmailMessage"
-import type { Mailer } from "@/core/notifications/domain/Mailer"
+import type { EmailMessage } from '@/core/notifications/domain/EmailMessage'
+import type { Mailer } from '@/core/notifications/domain/Mailer'
 
 export class InMemoryMailer implements Mailer {
     readonly sent: EmailMessage[] = []

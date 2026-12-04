@@ -1,8 +1,8 @@
-const MOCK_METHODS = new Set(["mock", "doMock"])
+const MOCK_METHODS = new Set(['mock', 'doMock'])
 
 const noModuleMocks = {
   meta: {
-    type: "suggestion",
+    type: 'suggestion',
     schema: [],
     messages: {
       moduleMock:
@@ -14,13 +14,13 @@ const noModuleMocks = {
       CallExpression(node) {
         const { callee } = node
         if (
-          callee.type === "MemberExpression" &&
-          callee.object.type === "Identifier" &&
-          (callee.object.name === "vi" || callee.object.name === "jest") &&
-          callee.property.type === "Identifier" &&
+          callee.type === 'MemberExpression' &&
+          callee.object.type === 'Identifier' &&
+          (callee.object.name === 'vi' || callee.object.name === 'jest') &&
+          callee.property.type === 'Identifier' &&
           MOCK_METHODS.has(callee.property.name)
         ) {
-          context.report({ node, messageId: "moduleMock" })
+          context.report({ node, messageId: 'moduleMock' })
         }
       },
     }

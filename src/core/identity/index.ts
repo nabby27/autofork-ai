@@ -1,13 +1,13 @@
-import "server-only"
-import { toNextJsHandler } from "better-auth/next-js"
-import { headers } from "next/headers"
-import { redirect } from "next/navigation"
-import { cache } from "react"
-import { SERVER_CONFIG } from "@/config/serverConfig"
-import { auth, createGetCurrentUser } from "./container"
-import type { User } from "./domain/User"
+import 'server-only'
+import { toNextJsHandler } from 'better-auth/next-js'
+import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { cache } from 'react'
+import { SERVER_CONFIG } from '@/config/serverConfig'
+import { auth, createGetCurrentUser } from './container'
+import type { User } from './domain/User'
 
-export type { User, UserPrimitives } from "./domain/User"
+export type { User, UserPrimitives } from './domain/User'
 
 export const authHandler = toNextJsHandler(auth)
 

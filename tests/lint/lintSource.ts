@@ -1,4 +1,4 @@
-import { ESLint, type Linter } from "eslint"
+import { ESLint, type Linter } from 'eslint'
 
 const eslint = new ESLint({ cwd: process.cwd() })
 

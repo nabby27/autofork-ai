@@ -1,10 +1,10 @@
-"use client"
+'use client'
 
-import { Button } from "@/shadcn/components/ui/button"
-import { useEffect, useState } from "react"
-import { CheckIcon, Loader2Icon } from "lucide-react"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import { CopyIcon } from "./CopyIcon"
+import { Button } from '@/shadcn/components/ui/button'
+import { useEffect, useState } from 'react'
+import { CheckIcon, Loader2Icon } from 'lucide-react'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import { CopyIcon } from './CopyIcon'
 
 export function ClipboardShareButton() {
     const [isCopied, setIsCopied] = useState(false)

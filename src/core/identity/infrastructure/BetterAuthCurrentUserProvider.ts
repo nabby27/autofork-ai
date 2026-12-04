@@ -1,8 +1,8 @@
-import type { CurrentUserProvider } from "../domain/CurrentUserProvider"
-import { User } from "../domain/User"
-import type { auth as betterAuth } from "./betterAuth/auth"
+import type { CurrentUserProvider } from '../domain/CurrentUserProvider'
+import { User } from '../domain/User'
+import type { auth as betterAuth } from './betterAuth/auth'
 
-type Auth = Pick<typeof betterAuth, "api">
+type Auth = Pick<typeof betterAuth, 'api'>
 
 export class BetterAuthCurrentUserProvider implements CurrentUserProvider {
     constructor(

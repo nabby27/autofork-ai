@@ -1,7 +1,7 @@
-"use client"
+'use client'
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { AuthErrorAlert } from "./AuthErrorAlert"
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { AuthErrorAlert } from './AuthErrorAlert'
 
 export function GoogleErrorNotice() {
     const router = useRouter()
@@ -10,7 +10,7 @@ export function GoogleErrorNotice() {
 
     function dismiss() {
         const params = new URLSearchParams(searchParams)
-        params.delete("error")
+        params.delete('error')
         const query = params.toString()
         router.replace(query ? `${pathname}?${query}` : pathname)
     }

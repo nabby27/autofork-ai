@@ -1,11 +1,11 @@
-import { SERVER_CONFIG } from "@/config/serverConfig"
-import { Button } from "@/shadcn/components/ui/button"
+import { SERVER_CONFIG } from '@/config/serverConfig'
+import { Button } from '@/shadcn/components/ui/button'
 
 export function SocialButton({
     platform,
     text,
     icon,
-    shareText = "",
+    shareText = '',
 }: {
     platform: 'twitter' | 'linkedin' | 'facebook' | 'whatsapp' | 'telegram'
     text: string

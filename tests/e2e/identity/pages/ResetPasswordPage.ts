@@ -1,4 +1,4 @@
-import type { Locator, Page } from "@playwright/test"
+import type { Locator, Page } from '@playwright/test'
 
 export class ResetPasswordPage {
     readonly password: Locator
@@ -6,9 +6,9 @@ export class ResetPasswordPage {
     readonly submit: Locator
 
     constructor(private readonly page: Page) {
-        this.password = page.getByLabel("New password", { exact: true })
-        this.confirmPassword = page.getByLabel("Confirm new password", { exact: true })
-        this.submit = page.getByRole("button", { name: "Change password" })
+        this.password = page.getByLabel('New password', { exact: true })
+        this.confirmPassword = page.getByLabel('Confirm new password', { exact: true })
+        this.submit = page.getByRole('button', { name: 'Change password' })
     }
 
     async open(url: string) {

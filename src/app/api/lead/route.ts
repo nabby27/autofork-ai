@@ -1,7 +1,7 @@
-import { SERVER_CONFIG } from "@/config/serverConfig"
-import { UTMs } from "@/app/_marketing/useUTMParams"
-import { google } from "googleapis"
-import { NextRequest, NextResponse } from "next/server"
+import { SERVER_CONFIG } from '@/config/serverConfig'
+import { UTMs } from '@/app/_marketing/useUTMParams'
+import { google } from 'googleapis'
+import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
     const { email, utms } = await request.json()
@@ -23,12 +23,12 @@ async function saveData(email: string, utms: UTMs) {
             private_key: SERVER_CONFIG.GSHEET.PRIVATE_KEY,
         }
     })
-    const sheets = google.sheets({ version: "v4", auth })
+    const sheets = google.sheets({ version: 'v4', auth })
 
     sheets.spreadsheets.values.append({
         spreadsheetId: SERVER_CONFIG.GSHEET.SPREADSHEET_ID,
-        range: "Sheet1!A1:B1",
-        valueInputOption: "USER_ENTERED",
+        range: 'Sheet1!A1:B1',
+        valueInputOption: 'USER_ENTERED',
         requestBody: {
             values: [
                 [email, new Date().toISOString(), utms.utm_source, utms.utm_medium, utms.utm_campaign, utms.utm_content, utms.utm_term]
@@ -47,7 +47,7 @@ async function notifyNewLead() {
         },
         body: JSON.stringify({
             channel: SERVER_CONFIG.SLACK.NEW_LEAD_CHANNEL,
-            text: "New lead arrived 🎉"
+            text: 'New lead arrived 🎉'
         })
     })
 }

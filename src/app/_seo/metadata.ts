@@ -1,5 +1,5 @@
-import { SERVER_CONFIG } from "@/config/serverConfig"
-import { Metadata } from "next"
+import { SERVER_CONFIG } from '@/config/serverConfig'
+import { Metadata } from 'next'
 
 export function getMetadata(metas?: Partial<Metadata>): Metadata {
     return {
@@ -11,19 +11,19 @@ export function getMetadata(metas?: Partial<Metadata>): Metadata {
         openGraph: {
             title: SERVER_CONFIG.APP.TITLE,
             description: SERVER_CONFIG.APP.DESCRIPTION,
-            images: ["/assets/og-image.png"],
+            images: ['/assets/og-image.png'],
             url: SERVER_CONFIG.APP.URL,
             siteName: SERVER_CONFIG.APP.NAME,
-            locale: "en_US",
-            type: "website",
+            locale: 'en_US',
+            type: 'website',
             ...metas?.openGraph,
         },
         twitter: {
             title: SERVER_CONFIG.APP.TITLE,
             description: SERVER_CONFIG.APP.DESCRIPTION,
-            images: ["/assets/og-image.png"],
-            card: "summary_large_image",
-            creator: "@nabby27",
+            images: ['/assets/og-image.png'],
+            card: 'summary_large_image',
+            creator: '@nabby27',
             ...metas?.twitter,
         },
         alternates: {
@@ -48,7 +48,7 @@ export function getMetadata(metas?: Partial<Metadata>): Metadata {
                 follow: true,
             },
         },
-        creator: "@nabby27",
+        creator: '@nabby27',
         ...metas,
     }
 }

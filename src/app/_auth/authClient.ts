@@ -1,4 +1,4 @@
-import { createAuthClient } from "better-auth/react"
+import { createAuthClient } from 'better-auth/react'
 
 type AuthResult = { error: { code?: string; message?: string } | null }
 
@@ -9,7 +9,7 @@ export type AuthClient = {
     }
     signIn: {
         email(input: { email: string; password: string }): Promise<AuthResult>
-        social(input: { provider: "google"; callbackURL: string; errorCallbackURL: string }): Promise<AuthResult>
+        social(input: { provider: 'google'; callbackURL: string; errorCallbackURL: string }): Promise<AuthResult>
     }
     requestPasswordReset(input: { email: string; redirectTo: string }): Promise<AuthResult>
     resetPassword(input: { newPassword: string; token: string }): Promise<AuthResult>

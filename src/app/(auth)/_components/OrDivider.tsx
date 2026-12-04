@@ -1,4 +1,4 @@
-import { Separator } from "@/shadcn/components/ui/separator"
+import { Separator } from '@/shadcn/components/ui/separator'
 
 export function OrDivider() {
     return (

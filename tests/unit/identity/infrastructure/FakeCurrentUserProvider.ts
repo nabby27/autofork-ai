@@ -1,5 +1,5 @@
-import type { CurrentUserProvider } from "@/core/identity/domain/CurrentUserProvider"
-import type { User } from "@/core/identity/domain/User"
+import type { CurrentUserProvider } from '@/core/identity/domain/CurrentUserProvider'
+import type { User } from '@/core/identity/domain/User'
 
 export class FakeCurrentUserProvider implements CurrentUserProvider {
     constructor(private readonly user: User | null) {}

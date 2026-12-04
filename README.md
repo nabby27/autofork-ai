@@ -189,6 +189,8 @@ Route protection has two levels: `src/middleware.ts` redirects to sign-in when t
 
 - No semicolons at the end of statements or type members (`src/shadcn` keeps the style of its generator).
   Enforced by: ESLint · semi, autofork/no-type-semicolons
+- Strings use single quotes (double quotes only to avoid escaping; JSX attributes keep double quotes).
+  Enforced by: ESLint · quotes
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
   Enforced by: commitlint · @commitlint/config-conventional (`commit-msg` hook, installed by `npm install`)
 

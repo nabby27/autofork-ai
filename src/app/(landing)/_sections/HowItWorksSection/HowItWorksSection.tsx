@@ -7,7 +7,7 @@ import {
     ArrowRight,
     Mic,
     Video,
-} from "lucide-react"
+} from 'lucide-react'
 
 export function HowItWorksSection() {
     return (

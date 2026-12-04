@@ -1,7 +1,7 @@
-"use client"
+'use client'
 
-import { AlertCircle, X } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "@/shadcn/components/ui/alert"
+import { AlertCircle, X } from 'lucide-react'
+import { Alert, AlertDescription, AlertTitle } from '@/shadcn/components/ui/alert'
 
 type AuthErrorAlertProps = {
     title: string

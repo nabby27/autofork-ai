@@ -1,20 +1,20 @@
-import { betterAuth } from "better-auth"
-import { prismaAdapter } from "better-auth/adapters/prisma"
-import { nextCookies } from "better-auth/next-js"
-import { SERVER_CONFIG } from "@/config/serverConfig"
-import { emailRenderer, mailer } from "@/core/notifications/container"
-import { prisma } from "@/core/shared/infrastructure/prisma/prismaClient"
-import { SendEmailVerification } from "../../application/SendEmailVerification"
-import { PasswordPolicy } from "../../domain/PasswordPolicy"
-import type { UserPrimitives } from "../../domain/User"
-import { SendPasswordReset } from "../../application/SendPasswordReset"
+import { betterAuth } from 'better-auth'
+import { prismaAdapter } from 'better-auth/adapters/prisma'
+import { nextCookies } from 'better-auth/next-js'
+import { SERVER_CONFIG } from '@/config/serverConfig'
+import { emailRenderer, mailer } from '@/core/notifications/container'
+import { prisma } from '@/core/shared/infrastructure/prisma/prismaClient'
+import { SendEmailVerification } from '../../application/SendEmailVerification'
+import { PasswordPolicy } from '../../domain/PasswordPolicy'
+import type { UserPrimitives } from '../../domain/User'
+import { SendPasswordReset } from '../../application/SendPasswordReset'
 
 const sendEmailVerification = new SendEmailVerification(emailRenderer, mailer)
 const sendPasswordReset = new SendPasswordReset(emailRenderer, mailer)
 
 // Emails are sent without awaiting, so response times do not reveal whether an account exists.
 function inBackground(task: Promise<void>) {
-    task.catch((error) => console.error("[auth] Background email task failed", error))
+    task.catch((error) => console.error('[auth] Background email task failed', error))
 }
 
 type BetterAuthUser = { id: string; name: string; email: string; emailVerified: boolean; image?: string | null }
@@ -24,8 +24,8 @@ function toUserPrimitives({ id, name, email, emailVerified, image }: BetterAuthU
 }
 
 export const auth = betterAuth({
-    appName: "AutoFork",
-    database: prismaAdapter(prisma, { provider: "postgresql" }),
+    appName: 'AutoFork',
+    database: prismaAdapter(prisma, { provider: 'postgresql' }),
     emailAndPassword: {
         enabled: true,
         autoSignIn: true,
@@ -54,7 +54,7 @@ export const auth = betterAuth({
     account: {
         accountLinking: {
             enabled: true,
-            trustedProviders: ["google"],
+            trustedProviders: ['google'],
         },
     },
     // Must stay last: lets auth.api calls from server code set cookies.

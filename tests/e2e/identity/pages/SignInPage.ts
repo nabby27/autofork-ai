@@ -1,4 +1,4 @@
-import type { Locator, Page } from "@playwright/test"
+import type { Locator, Page } from '@playwright/test'
 
 export class SignInPage {
     readonly email: Locator
@@ -6,13 +6,13 @@ export class SignInPage {
     readonly submit: Locator
 
     constructor(private readonly page: Page) {
-        this.email = page.getByLabel("Email", { exact: true })
-        this.password = page.getByLabel("Password", { exact: true })
-        this.submit = page.getByRole("button", { name: "Sign in", exact: true })
+        this.email = page.getByLabel('Email', { exact: true })
+        this.password = page.getByLabel('Password', { exact: true })
+        this.submit = page.getByRole('button', { name: 'Sign in', exact: true })
     }
 
     async goto(redirectTo?: string) {
-        await this.page.goto(redirectTo ? `/sign-in?${new URLSearchParams({ redirectTo })}` : "/sign-in")
+        await this.page.goto(redirectTo ? `/sign-in?${new URLSearchParams({ redirectTo })}` : '/sign-in')
     }
 
     async signIn(email: string, password: string) {

@@ -1,6 +1,6 @@
-import { faker } from "@faker-js/faker"
-import { EmailMessage, type EmailMessagePrimitives } from "@/core/notifications/domain/EmailMessage"
-import { EmailMother } from "../../../shared/EmailMother"
+import { faker } from '@faker-js/faker'
+import { EmailMessage, type EmailMessagePrimitives } from '@/core/notifications/domain/EmailMessage'
+import { EmailMother } from '../../../shared/EmailMother'
 
 export class EmailMessageMother {
     static primitives(overrides: Partial<EmailMessagePrimitives> = {}): EmailMessagePrimitives {

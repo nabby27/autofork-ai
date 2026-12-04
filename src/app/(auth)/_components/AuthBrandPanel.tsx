@@ -1,11 +1,11 @@
-import { Clock, Languages, Zap } from "lucide-react"
-import { HeroAnimatedBeam } from "@/app/(landing)/_sections/HeroSection/HeroAnimatedBeam"
-import { ShineBorder } from "@/shadcn/components/magicui/shine-border"
+import { Clock, Languages, Zap } from 'lucide-react'
+import { HeroAnimatedBeam } from '@/app/(landing)/_sections/HeroSection/HeroAnimatedBeam'
+import { ShineBorder } from '@/shadcn/components/magicui/shine-border'
 
 const highlights = [
-    { icon: Clock, label: "Save +10 hours per episode" },
-    { icon: Languages, label: "Multi-language support" },
-    { icon: Zap, label: "Works with any audio/video" },
+    { icon: Clock, label: 'Save +10 hours per episode' },
+    { icon: Languages, label: 'Multi-language support' },
+    { icon: Zap, label: 'Works with any audio/video' },
 ]
 
 export function AuthBrandPanel() {
@@ -24,7 +24,7 @@ export function AuthBrandPanel() {
                 </p>
 
                 <div className="relative mt-10 overflow-hidden rounded-xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
-                    <ShineBorder shineColor={["#A07CFE", "#FE8FB5", "#FFBE7B"]} />
+                    <ShineBorder shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']} />
                     <HeroAnimatedBeam className="mb-0" />
                 </div>
 

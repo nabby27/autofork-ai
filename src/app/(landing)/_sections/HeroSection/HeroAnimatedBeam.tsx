@@ -1,12 +1,12 @@
 'use client'
 
-import { AnimatedBeam } from "@/shadcn/components/magicui/animated-beam"
-import { cn } from "@/shadcn/lib/utils"
-import { PlayCircle } from "lucide-react"
-import { useRef } from "react"
-import Image from "next/image"
-import { Gmail, LinkedIn, Twitter, WordPress } from "@ridemountainpig/svgl-react"
-import { Circle } from "./Circle"
+import { AnimatedBeam } from '@/shadcn/components/magicui/animated-beam'
+import { cn } from '@/shadcn/lib/utils'
+import { PlayCircle } from 'lucide-react'
+import { useRef } from 'react'
+import Image from 'next/image'
+import { Gmail, LinkedIn, Twitter, WordPress } from '@ridemountainpig/svgl-react'
+import { Circle } from './Circle'
 
 
 
@@ -26,7 +26,7 @@ export function HeroAnimatedBeam({
     return (
         <div
             className={cn(
-                "relative flex w-full items-center justify-center overflow-hidden mb-8",
+                'relative flex w-full items-center justify-center overflow-hidden mb-8',
                 className,
             )}
             ref={containerRef}

@@ -1,14 +1,14 @@
-import type { Metadata } from "next"
-import { CLIENT_CONFIG } from "@/config/clientConfig"
-import { redirectIfSignedIn } from "@/core/identity"
-import { AuthHeading } from "../_components/AuthHeading"
-import { AuthSwitchLink } from "../_components/AuthSwitchLink"
-import { GoogleButton } from "../_components/GoogleButton"
-import { OrDivider } from "../_components/OrDivider"
-import { GoogleErrorNotice } from "../_components/GoogleErrorNotice"
-import { RegisterForm } from "./_components/RegisterForm"
+import type { Metadata } from 'next'
+import { CLIENT_CONFIG } from '@/config/clientConfig'
+import { redirectIfSignedIn } from '@/core/identity'
+import { AuthHeading } from '../_components/AuthHeading'
+import { AuthSwitchLink } from '../_components/AuthSwitchLink'
+import { GoogleButton } from '../_components/GoogleButton'
+import { OrDivider } from '../_components/OrDivider'
+import { GoogleErrorNotice } from '../_components/GoogleErrorNotice'
+import { RegisterForm } from './_components/RegisterForm'
 
-export const metadata: Metadata = { title: "Create your account" }
+export const metadata: Metadata = { title: 'Create your account' }
 
 type RegisterPageProps = { searchParams: Promise<{ redirectTo?: string; error?: string }> }
 

@@ -1,6 +1,6 @@
-import Image from "next/image"
-import { GitHubLight } from "@ridemountainpig/svgl-react"
-import { SERVER_CONFIG } from "@/config/serverConfig"
+import Image from 'next/image'
+import { GitHubLight } from '@ridemountainpig/svgl-react'
+import { SERVER_CONFIG } from '@/config/serverConfig'
 
 export function Header() {
     return (
